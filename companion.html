@@ -40,7 +40,7 @@
             <label>Rename your mouse<input id="companionName" name="name" maxlength="24" value="Velvet"></label>
             <label>Conversation style<select name="tone"><option value="warm">Warm and attentive</option><option value="playful">Playful and teasing</option><option value="direct">Direct and confident</option><option value="strange">Strange and poetic</option></select></label>
             <label class="wide-field">Never introduce<textarea name="limits" maxlength="180" placeholder="Any topics or dynamics that are off limits"></textarea></label>
-            <label class="toggle-line"><input name="memory" type="checkbox" checked> Offer visible memory suggestions</label>
+            <label class="toggle-line"><input name="memory" type="checkbox" checked> Offer visible memories saved on this device</label>
             <label class="toggle-line"><input name="pictures" type="checkbox" checked> Let pictures appear naturally</label>
           </div>
         </details>
@@ -54,7 +54,7 @@
         <div class="messages" id="messages" role="log" aria-live="polite"></div>
         <div class="memory-proposal" id="memoryProposal" hidden><p><span>REMEMBER THIS?</span> <b id="memoryText"></b></p><button type="button" id="acceptMemory">Yes</button><button type="button" id="rejectMemory">No</button></div>
         <form class="composer" id="composer"><label class="sr-only" for="messageInput">Message your companion</label><textarea id="messageInput" maxlength="500" rows="2" placeholder="Say what’s on your mind…" required></textarea><button class="send-button" type="submit">Send</button></form>
-        <p class="prototype-note">Fictional software · session-only context · this tab forgets when it closes</p>
+        <p class="prototype-note">Fictional software · only memories you approve persist on this device · erase them at any time</p>
       </div>
     </section>
   </main>
@@ -63,7 +63,7 @@
     <button class="dialog-close" data-close="settingsDialog" type="button" aria-label="Close settings">×</button><p class="index">EVENING SETTINGS</p><h2>Keep it yours.</h2>
     <label>Conversation style<select id="settingsTone"><option value="warm">Warm and attentive</option><option value="playful">Playful and teasing</option><option value="direct">Direct and confident</option><option value="strange">Strange and poetic</option></select></label>
     <label>Never introduce<textarea id="settingsLimits" maxlength="180" placeholder="Topics or dynamics that are off limits"></textarea></label>
-    <label class="toggle-line"><input id="settingsMemory" type="checkbox"> Offer visible memory suggestions</label><label class="toggle-line"><input id="settingsPictures" type="checkbox"> Let pictures appear naturally</label>
+    <label class="toggle-line"><input id="settingsMemory" type="checkbox"> Offer visible memories saved on this device</label><label class="toggle-line"><input id="settingsPictures" type="checkbox"> Let pictures appear naturally</label>
     <button class="ghost-button memory-review" id="openMemory" type="button">Review remembered details <span id="memoryCount">0</span></button>
     <button class="button dialog-save" id="saveSettings" type="button">Save settings</button>
   </dialog>

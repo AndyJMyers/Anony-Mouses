@@ -231,5 +231,13 @@
     return {text:parts.filter(Boolean).join(' '),topic,callback:parts.length>2};
   }
 
-  window.AnonyConversation={create,reply,topics,count:topics.length};
+  // Live model conversations still need the same evolving session context that
+  // powered the prototype. Observe without generating any scripted dialogue.
+  function observe(session,text){
+    ingest(session,text);
+    session.turn+=1;
+    return session;
+  }
+
+  window.AnonyConversation={create,observe,reply,topics,count:topics.length};
 })();

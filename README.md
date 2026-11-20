@@ -4,7 +4,7 @@
 
 Anony-Mouses is now an adults-only bio-cyber intimacy concept: create a synthetic mouse, tune its temperament and boundaries, and spend a private evening together. The intended arc is arrival after a busy day, unwinding over a drink and food, deepening flirtation and erotic possibility, then an unhurried afterglow. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£1 for 24 hours and up to 100 patron messages**, paid once with no automatic renewal.
 
-The current public build is a transparent, scripted product prototype. It does not contact an AI model, create an account, verify age, retain conversations or take payment.
+The public GitHub Pages build is a transparent interface prototype. It cannot safely hold a model credential and refuses to substitute canned dialogue when no intelligence service is connected. The included Python development server exposes a real provider-backed companion endpoint when `OPENAI_API_KEY` is set; it remains loopback-only and is not a production deployment.
 
 ## Current prototype
 
@@ -12,10 +12,10 @@ The current public build is a transparent, scripted product prototype. It does n
 - Three configurable companion shells and chosen names.
 - Chat-first entry: choose a mouse, give a name and begin; no mandatory calibration sequence.
 - Optional tone, boundaries, memory and picture controls stay behind Fine-tune and Settings.
-- Chatbot-shaped scripted conversation with a 100-message meter.
-- A 100-direction conversation engine used as invisible subtext, not a patron-facing menu or questionnaire.
-- Organic pacing: attentive responses and companion self-disclosure between occasional, purposeful questions.
-- A provider-neutral `ai-client.js` adapter: production can use the strongest contractually eligible model through a same-origin server gateway, while the scripted engine remains an offline fallback.
+- Chatbot-shaped model conversation with a 100-message meter.
+- A 100-direction conversation repertoire retained for evaluation and offline development—not used to impersonate live intelligence.
+- A provider-neutral `ai-client.js` adapter and real `/api/companion/respond` development gateway using the Responses API.
+- No silent scripted fallback: a missing or failed intelligence service is stated plainly and the patron’s message is not charged.
 - Session-only fact extraction and shared-moment callbacks, so later replies refer specifically to earlier answers without inventing history.
 - Cinematic, fully clothed picture beats.
 - Participant-directed picture language: one-click moods, a free-text cue or an ordinary chat request shapes periodic visual prompts.
@@ -26,6 +26,8 @@ The current public build is a transparent, scripted product prototype. It does n
 - Clear artificial/non-conscious disclosure and crisis limitations.
 
 Open `index.html` directly, or serve the repository root with a static HTTP server. `companion.html` contains the interactive prototype.
+
+For a real local model conversation, set `OPENAI_API_KEY` in the environment and run the loopback backend as described in `backend/README.md`, then open `http://127.0.0.1:8080/companion.html`. The default model is `gpt-6.2-astra`; override it with `ANONY_MOUSE_MODEL`. Never put the key in HTML or client-side JavaScript.
 
 ## Product compact
 
@@ -90,7 +92,8 @@ The public prototype stores its active conversation only in page memory and lose
 
 - `index.html`, `style.css` — pivoted public proposition.
 - `companion.html`, `companion.css`, `companion.js` — interactive scripted companion chamber.
-- `conversation-engine.js` — 100 conversation directions, phase progression, session facts and shared-history callbacks.
+- `conversation-engine.js` — 100 conversation directions retained as an evaluation/offline-development repertoire.
+- `ai-client.js`, `backend/companion.py` — stable browser contract and server-side Responses API adapter.
 - `mouse-avatar.js` — reusable SVG mouse renderer.
 - `assets/bio-cyber-mouse-hero.webp` — landing hero generated for the pivot.
 - `assets/companion-*-signal.webp` — non-explicit chat picture beats.

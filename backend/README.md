@@ -33,6 +33,8 @@ Keep the same data key if reusing the database; losing it makes encrypted data u
 
 The server listens only at `http://127.0.0.1:8080`; it serves the website and JSON API from the same origin. Open **http://127.0.0.1:8080/members.html** for the connected member lounge. Cookies and CSRF remain on this origin; no cross-origin API URL is accepted. The public Pages copy of the lounge is disabled. `--seed-test-districts` imports three deliberately approximate fixtures: GU2, GU1 and SW1A. Add `--import-demo-districts` to import the 2,988 approximate bundled outward-district centres for staging. The lounge offers those districts as typed suggestions. Validate a maintained production source before launch; no full postcode/address database is needed. These fixture coordinates must not be presented as production geography.
 
+For the companion prototype, set `OPENAI_API_KEY` in the server environment and open **http://127.0.0.1:8080/companion.html**. The loopback-only `POST /api/companion/respond` route uses the Responses API and defaults to `gpt-6.2-astra`; `ANONY_MOUSE_MODEL` may override the model. It accepts only bounded recent context, session facts, boundaries and approved memories. It does not persist the submitted conversation. This development acknowledgement is not production age assurance, and the route must not be exposed publicly without entitlement, durable abuse controls and an approved hosting/security design.
+
 Tests:
 
 ```bash

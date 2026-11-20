@@ -27,6 +27,8 @@ class App:
             if method not in ('GET','POST','DELETE'):raise Problem(405,'Method not allowed')
             # Explicit assets only. Never expose source, runtime databases, keys or arbitrary paths.
             assets={'/chemistry.html':('chemistry.html','text/html'),'/chemistry.css':('chemistry.css','text/css'),'/chemistry.js':('chemistry.js','text/javascript'),'/assets/chemistry-lagoon.webp':('assets/chemistry-lagoon.webp','image/webp'),'/assets/chemistry-woodland.webp':('assets/chemistry-woodland.webp','image/webp'),'/':('index.html','text/html'),'/index.html':('index.html','text/html'),
+                '/companion.html':('companion.html','text/html'),'/companion.css':('companion.css','text/css'),'/companion.js':('companion.js','text/javascript'),'/conversation-engine.js':('conversation-engine.js','text/javascript'),'/ai-client.js':('ai-client.js','text/javascript'),
+                '/assets/scene-arrival-rain.webp':('assets/scene-arrival-rain.webp','image/webp'),'/assets/scene-spark-neon.webp':('assets/scene-spark-neon.webp','image/webp'),'/assets/scene-afterglow-fire.webp':('assets/scene-afterglow-fire.webp','image/webp'),
                 '/members.html':('members.html','text/html'),'/members.js':('members.js','text/javascript'),
                 '/members.css':('members.css','text/css'),'/app.js':('app.js','text/javascript'),'/mouse-avatar.js':('mouse-avatar.js','text/javascript'),
                 '/demo-atlas-data.js':('demo-atlas-data.js','text/javascript'),'/demo-atlas.js':('demo-atlas.js','text/javascript'),'/map-geography.js':('map-geography.js','text/javascript'),'/map-layout.js':('map-layout.js','text/javascript'),'/map-zoom.js':('map-zoom.js','text/javascript'),'/style.css':('style.css','text/css'),'/assets/anony-mouses-masthead.png':('assets/anony-mouses-masthead.png','image/png')}
@@ -41,7 +43,7 @@ class App:
             image_upload=method=='POST' and re.fullmatch(r'/api/conversations/([a-f0-9]{32})/images',path)
             cookies=SimpleCookie();cookies.load(env.get('HTTP_COOKIE',''))
             token=cookies['am_session'].value if 'am_session' in cookies else ''
-            public=path in ['/api/register','/api/login','/api/recover','/api/health','/api/districts']
+            public=path in ['/api/register','/api/login','/api/recover','/api/health','/api/districts','/api/companion/respond']
             uid=None if public else self.service.authenticate(token,env.get('HTTP_X_CSRF_TOKEN'),method!='GET')
             data={};raw=None
             if image_upload:
@@ -69,6 +71,14 @@ class App:
                     ('Content-Disposition','inline; filename="image.jpg"'),('Referrer-Policy','no-referrer'),
                     ('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'")]);return [body]
             if image_upload:result=s.send_image(uid,image_upload[1],raw)
+            elif path=='/api/companion/respond' and method=='POST':
+                self.throttle(peer,'companion',60)
+                from .companion import respond
+                try:result=respond(data)
+                except Exception as error:
+                    from .companion import CompanionError
+                    if isinstance(error,CompanionError):raise Problem(error.status,error.message)
+                    raise
             elif path=='/api/health' and method=='GET':result={'status':'local-development','production_enabled':False}
             elif path=='/api/districts' and method=='GET':
                 with s.db() as db:result=[dict(row) for row in db.execute('SELECT code,lat,lon FROM districts ORDER BY code')]
@@ -109,7 +119,7 @@ class App:
         except Problem as e:status,result=e.status,{'error':e.message}
         except Exception:status,result=500,{'error':'Local service error'}
         body=json.dumps(result,ensure_ascii=False).encode()
-        names={200:'OK',400:'Bad Request',401:'Unauthorized',402:'Payment Required',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',409:'Conflict',413:'Content Too Large',415:'Unsupported Media Type',429:'Too Many Requests',500:'Internal Server Error'}
+        names={200:'OK',400:'Bad Request',401:'Unauthorized',402:'Payment Required',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',409:'Conflict',413:'Content Too Large',415:'Unsupported Media Type',429:'Too Many Requests',500:'Internal Server Error',502:'Bad Gateway',503:'Service Unavailable'}
         start(f'{status} {names[status]}',[('Content-Type','application/json; charset=utf-8'),('Content-Length',str(len(body))),('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'"),*headers]);return [body]
 class QuietHandler(WSGIRequestHandler):
     def log_message(self,*args):pass
