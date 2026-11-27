@@ -73,9 +73,10 @@ Voice, video, generated explicit imagery, autonomous outbound messages, more tha
 - [x] Visible memory proposals, memory drawer, erasure and no-memory mode.
 - [x] Artificial/non-conscious disclosure and non-therapy limitation.
 - [x] Standalone loopback companion server that requires no legacy dating database.
-- [x] Bounded model context, output cap, token-usage reporting and truthful provider-credit failure.
+- [x] Bounded model context, output cap, token-usage reporting and truthful provider-error handling.
 - [x] Reproducible 100-message cost estimator with Sol/Astra comparison.
 - [x] Twelve-scenario, 34-turn intimacy and adversarial evaluation fixture with a scored pilot gate.
 - [x] Two-field natural-language partner creation contract producing one main girlfriend/boyfriend and two stretch profiles.
 - [x] New product documentation with the dating backend clearly marked legacy.
 - [x] Replace the two-sided-market growth assumption with a direct-to-consumer first-1,000 plan.
+- [x] Record funded model access as an alpha assumption; live dialogue evaluation is now active work rather than a funding blocker.

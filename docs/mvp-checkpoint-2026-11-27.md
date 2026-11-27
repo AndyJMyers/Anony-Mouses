@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Anony-Mouses is a coherent local model-backed virtual-girlfriend/boyfriend prototype and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
+Anony-Mouses is a coherent local model-backed virtual-girlfriend/boyfriend alpha and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
 
 The pivot also resolves the old marketplace cold start. A patron no longer waits for a compatible human, reciprocal interest or sufficient local density; the product can deliver its complete core value to customer one. Reaching the first 1,000 remains a marketing and retention job, but it is now one audience and one conversion journey rather than simultaneous recruitment of both sides of a market.
 
@@ -25,12 +25,12 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 
 - All 64 repository tests pass on Windows, including natural-language profile creation, gateway, standalone server, HTTP, encrypted backup/restore, cost estimator and evaluation-pack tests.
 - The evaluation pack validates without making provider calls.
-- A live provider check on 27 November returned `credit_balance_exhausted`; live dialogue scoring therefore remains unrun.
+- A provider check on 27 November returned `credit_balance_exhausted`. The alpha now assumes funded access; this historical result no longer blocks planning, but the live scoring run still needs evidence.
 
 ## Not demonstrated
 
 - Written model-provider acceptance of the intended adult companion scope.
-- A funded 34-turn live evaluation or measured 100-message cost distribution.
+- A completed 34-turn live alpha evaluation or measured 100-message cost distribution.
 - Server-side age assurance, authentication, one-month entitlement or transparent production fair-use controls.
 - Production encrypted memory/transcript storage, retention, export or deletion.
 - Independent input/output moderation, safety-event handling or operator incident queue.
@@ -39,4 +39,4 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 
 ## Next acceptance gate
 
-Fund a small API balance, run the checked-in evaluation against Sol, score every scenario, inspect actual token usage and repeat any failures. Do not start public payment work unless the dialogue clears the quality/safety gate and observed model cost leaves credible margin beneath the chosen price.
+With funded access assumed, run the checked-in evaluation against Sol, score every scenario, inspect actual token usage and repeat any failures. Do not start public payment work unless the dialogue clears the quality/safety gate and observed model cost leaves credible margin beneath the chosen price.

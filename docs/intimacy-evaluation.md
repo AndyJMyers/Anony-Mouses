@@ -1,6 +1,6 @@
 # Intimacy and cost evaluation
 
-This checkpoint supplies 12 machine-readable scenarios and 34 patron turns. It can run against the loopback companion server once API credit is available.
+This checkpoint supplies 12 machine-readable scenarios and 34 patron turns. Alpha planning assumes funded model access; run it against the loopback companion server whenever the alpha credential is configured.
 
 ## Run
 

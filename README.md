@@ -8,9 +8,9 @@ The strategic simplification is as important as the interface. This is no longer
 
 **Campaign territory:** “Never be lonely again.” “Your perfect girl or boyfriend.” “Beauty and the beast, made personal.” These are emotional invitations, not claims that software is human, conscious, physically present or a substitute for every human relationship.
 
-The public GitHub Pages build is a transparent interface prototype. It cannot safely hold a model credential and refuses to substitute canned dialogue when no intelligence service is connected. The included Python development server exposes a real provider-backed companion endpoint when `OPENAI_API_KEY` is set; it remains loopback-only and is not a production deployment.
+The project is in **local alpha testing**. Funded model access is an explicit alpha assumption, so live creation, dialogue evaluation and cost measurement can proceed when `OPENAI_API_KEY` is configured. The public GitHub Pages build cannot safely hold that credential and remains a transparent interface preview. The included Python development server exposes the real provider-backed companion endpoint; it remains loopback-only and is not a production deployment.
 
-## Current prototype
+## Current alpha
 
 - Bio-cyber landing page with a generated adult synthetic-mouse art direction.
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
@@ -33,7 +33,7 @@ Open `index.html` directly, or serve the repository root with a static HTTP serv
 
 For a real local model conversation, set `OPENAI_API_KEY`, run `python -m backend.companion_server`, then open `http://127.0.0.1:8080/companion.html`. The default is the more economical `gpt-6.2-sol`; override it with `ANONY_MOUSE_MODEL` and bound replies with `ANONY_MOUSE_MAX_OUTPUT_TOKENS` (64–500, default 240). This companion-only server needs no dating database or data-encryption key. Never put the provider key in HTML or client-side JavaScript.
 
-The gateway reports token usage for local evaluation. `scripts/companion_costs.py` estimates a 100-message model cost from explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` when API credit is available. These are planning and evaluation tools, not billing guarantees.
+The gateway reports token usage for local evaluation. `scripts/companion_costs.py` estimates a 100-message model cost from explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` against configured alpha credentials. These are planning and evaluation tools, not billing guarantees.
 
 ## Product compact
 
@@ -119,6 +119,6 @@ The public prototype keeps the active transcript in page memory. If memory is en
 
 ## Status
 
-This is not a live adult service and is not commercially cleared. See [TODO.md](TODO.md) for the pivot sequence. No open-source licence has been granted.
+This is an invited local alpha, not a paid public adult service, and it is not commercially cleared. See [TODO.md](TODO.md) for the release sequence. No open-source licence has been granted.
 
 Project by Andy J Myers.
