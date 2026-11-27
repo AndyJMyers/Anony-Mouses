@@ -1,4 +1,5 @@
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,7 +30,9 @@ class BackupTests(unittest.TestCase):
     def test_encrypted_portable_restore_preserves_access_and_private_images(self):
         counts=snapshot(self.source,self.path,self.backup_key);data=self.path.read_bytes()
         for secret in (b'PRIVATE-DESCRIPTION',b'PRIVATE-MESSAGE',b'alice',self.token.encode()):self.assertNotIn(secret,data)
-        self.assertEqual(self.path.stat().st_mode&0o777,0o600)
+        # Windows reports ACL-backed permissions through coarse POSIX bits.
+        # The exact 0600 contract is meaningful and enforced on POSIX hosts.
+        if os.name!='nt':self.assertEqual(self.path.stat().st_mode&0o777,0o600)
         target=self.target();self.assertEqual(restore(target,self.path,self.backup_key),counts)
         self.assertEqual(target.profile(self.users[0])['bio'],'PRIVATE-DESCRIPTION')
         self.assertTrue(target.membership(self.users[0])['active'])

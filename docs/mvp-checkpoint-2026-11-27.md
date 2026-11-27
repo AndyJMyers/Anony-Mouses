@@ -1,0 +1,38 @@
+# MVP checkpoint — 27 November 2026
+
+## Outcome
+
+Anony-Mouses is a coherent local model-backed companion prototype and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
+
+## Demonstrated
+
+- Chat-first adult fictional companion interface with three voices, boundaries, pictures and a visible 100-message browser meter.
+- Real provider-neutral server gateway; no silent finite-state-machine fallback.
+- Standalone loopback server requiring only a private API key, not the legacy dating database.
+- Twenty-message/12,000-character context bound, 240-token default output cap and 4,000-character response cap.
+- Default model changed from GPT-6.2 Astra to GPT-6.2 Sol for pilot economics.
+- Evolving session facts, recent moments, returning-meeting metadata and visible opt-in local memories.
+- Versioned dialogue policy covering intimacy quality, honesty, boundaries, dependency and prohibited content.
+- Twelve machine-readable evaluation scenarios with 34 patron turns and an explicit human scoring gate.
+- Token usage returned by the development gateway and a deterministic cost estimator.
+- Baseline planning scenario: 100 messages, 45 user tokens, 90 reply tokens, 900 instruction tokens and 20-message rolling context estimates **$0.5272 on Sol** and **$2.1090 on Astra**, excluding reasoning variation and all non-model costs.
+
+## Verified
+
+- All 61 repository tests pass on Windows, including gateway, standalone server, HTTP, encrypted backup/restore, cost estimator and evaluation-pack tests.
+- The evaluation pack validates without making provider calls.
+- A live provider check on 27 November returned `credit_balance_exhausted`; live dialogue scoring therefore remains unrun.
+
+## Not demonstrated
+
+- Written model-provider acceptance of the intended adult companion scope.
+- A funded 34-turn live evaluation or measured 100-message cost distribution.
+- Server-side age assurance, authentication, 24-hour entitlement or transactional 100-message allowance.
+- Production encrypted memory/transcript storage, retention, export or deletion.
+- Independent input/output moderation, safety-event handling or operator incident queue.
+- Payment-provider acceptance, checkout, refunds, chargebacks or viable £1 transaction economics.
+- Production hosting, TLS, durable rate limits, monitoring, backups and restore evidence for the pivoted service.
+
+## Next acceptance gate
+
+Fund a small API balance, run the checked-in evaluation against Sol, score every scenario, inspect actual token usage and repeat any failures. Do not start public payment work unless the dialogue clears the quality/safety gate and observed model cost leaves credible margin beneath the chosen price.

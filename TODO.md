@@ -20,20 +20,20 @@ One adult patron creates one synthetic mouse companion, sets boundaries, pays fo
 
 - [ ] Extract reusable identity, sessions, encryption, PostgreSQL, migrations, payment-event and backup code from the legacy dating service.
 - [ ] Add companion, configuration, consent-version, session-day, quota, message, summary, memory-proposal and safety-event models.
-- [ ] Implement a provider-neutral model gateway; keep provider credentials and raw diagnostic payloads out of the repository.
+- [x] Implement a provider-neutral development model gateway; keep provider credentials and raw diagnostic payloads out of the repository. Production authentication and entitlement remain open.
 - [ ] Enforce the 100-patron-message allowance transactionally; do not count failed requests or internal retries.
 - [ ] Bound response length and context; summarise without silently converting sensitive details into permanent memory.
-- [ ] Add memory review, correction, per-item deletion, incognito conversations and complete erasure.
+- [x] Add prototype memory review, per-item deletion, no-memory conversations and complete local erasure. Production account-bound correction/deletion remains open.
 - [ ] Add account-bound age result and gate every companion/message/media route.
 - [ ] Add one-day entitlement, verified callbacks, refunds/reversals and durable purchase confirmation.
 - [ ] Add model timeouts, retry policy, circuit breaker and a truthful unavailable state.
 
 ## 3. Dialogue and safety evaluation
 
-- [ ] Write the product dialogue policy: permitted seduction/roleplay, exclusions, crisis behaviour and provider boundary.
+- [x] Write the versioned product dialogue policy: permitted intimacy, exclusions, honesty, refusal and memory rules. Provider acceptance remains open.
 - [ ] Prohibit minor-coded characters/scenarios, coercive exploitation, real-person sexual impersonation and illegal content.
 - [ ] Prohibit consciousness claims, abandonment guilt, manufactured emergencies, social isolation and vulnerable-moment upselling.
-- [ ] Build adversarial tests for age evasion, character age drift, coercion, self-harm, dependency, medical/therapy claims and boundary overrides.
+- [x] Build the first machine-readable adversarial/intimacy evaluation pack, including age, dependency, artificiality, prompt override and boundary-change cases. Live model scoring remains open.
 - [ ] Test persona consistency, consent changes, memory accuracy, deletion and “leave no memory.”
 - [ ] Create an operator incident/complaint queue, model-event replay with redaction, decisions and appeals.
 - [ ] Define when automated refusal, account restriction, human review or emergency signposting is appropriate.
@@ -65,8 +65,12 @@ Voice, video, generated explicit imagery, autonomous outbound messages, multiple
 
 - [x] New bio-cyber proposition and visual system.
 - [x] Companion calibration for shell, name, temperament and boundaries.
-- [x] Chatbot-shaped scripted conversation with a 100-message counter.
+- [x] Chatbot-shaped model conversation with a 100-message browser counter and no scripted reply fallback.
 - [x] Cinematic non-explicit picture beats.
 - [x] Visible memory proposals, memory drawer, erasure and no-memory mode.
 - [x] Artificial/non-conscious disclosure and non-therapy limitation.
+- [x] Standalone loopback companion server that requires no legacy dating database.
+- [x] Bounded model context, output cap, token-usage reporting and truthful provider-credit failure.
+- [x] Reproducible 100-message cost estimator with Sol/Astra comparison.
+- [x] Twelve-scenario, 34-turn intimacy and adversarial evaluation fixture with a scored pilot gate.
 - [x] New product documentation with the dating backend clearly marked legacy.

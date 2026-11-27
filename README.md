@@ -16,18 +16,20 @@ The public GitHub Pages build is a transparent interface prototype. It cannot sa
 - A 100-direction conversation repertoire retained for evaluation and offline development—not used to impersonate live intelligence.
 - A provider-neutral `ai-client.js` adapter and real `/api/companion/respond` development gateway using the Responses API.
 - No silent scripted fallback: a missing or failed intelligence service is stated plainly and the patron’s message is not charged.
-- Session-only fact extraction and shared-moment callbacks, so later replies refer specifically to earlier answers without inventing history.
+- Session fact extraction and shared-moment callbacks, so later replies refer specifically to earlier answers without inventing history.
 - Cinematic, fully clothed picture beats.
 - Participant-directed picture language: one-click moods, a free-text cue or an ordinary chat request shapes periodic visual prompts.
 - Every prototype image is labelled as a local concept-library scene and exposes its proposed production prompt.
-- Proposed memories that the patron must accept before retention.
+- Proposed memories that the patron must accept before they persist on that device.
 - A visible memory drawer with item-by-item and complete erasure.
 - A “leave no memory” mode.
 - Clear artificial/non-conscious disclosure and crisis limitations.
 
 Open `index.html` directly, or serve the repository root with a static HTTP server. `companion.html` contains the interactive prototype.
 
-For a real local model conversation, set `OPENAI_API_KEY` in the environment and run the loopback backend as described in `backend/README.md`, then open `http://127.0.0.1:8080/companion.html`. The default model is `gpt-6.2-astra`; override it with `ANONY_MOUSE_MODEL`. Never put the key in HTML or client-side JavaScript.
+For a real local model conversation, set `OPENAI_API_KEY`, run `python -m backend.companion_server`, then open `http://127.0.0.1:8080/companion.html`. The default is the more economical `gpt-6.2-sol`; override it with `ANONY_MOUSE_MODEL` and bound replies with `ANONY_MOUSE_MAX_OUTPUT_TOKENS` (64–500, default 240). This companion-only server needs no dating database or data-encryption key. Never put the provider key in HTML or client-side JavaScript.
+
+The gateway reports token usage for local evaluation. `scripts/companion_costs.py` estimates a 100-message model cost from explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` when API credit is available. These are planning and evaluation tools, not billing guarantees.
 
 ## Product compact
 
@@ -86,14 +88,16 @@ No generated or user-supplied depictions of minors, non-consensual exploitation,
 
 Intimate conversations can reveal sex life, orientation, health, relationships and other highly sensitive information. Production work therefore requires a DPIA, an Article 6 basis, an applicable Article 9 condition where special-category data is processed, processor terms, international-transfer analysis, strict access control and tested deletion. Do not train models on patron chats by default.
 
-The public prototype stores its active conversation only in page memory and loses it when the tab closes. It makes no production privacy guarantee.
+The public prototype keeps the active transcript in page memory. If memory is enabled, only memories the patron explicitly approves plus meeting metadata persist in browser local storage; they are visible and erasable but not encrypted. This is suitable for fictional prototype use, not real intimate data, shared devices or a production privacy guarantee.
 
 ## Repository map
 
 - `index.html`, `style.css` — pivoted public proposition.
-- `companion.html`, `companion.css`, `companion.js` — interactive scripted companion chamber.
+- `companion.html`, `companion.css`, `companion.js` — interactive model-backed companion chamber with no scripted dialogue fallback.
 - `conversation-engine.js` — 100 conversation directions retained as an evaluation/offline-development repertoire.
-- `ai-client.js`, `backend/companion.py` — stable browser contract and server-side Responses API adapter.
+- `ai-client.js`, `backend/companion.py`, `backend/companion_server.py` — stable browser contract, bounded Responses API adapter and standalone loopback evaluation server.
+- `docs/dialogue-policy.md`, `docs/evaluation-scenarios.json`, `docs/intimacy-evaluation.md` — versioned dialogue boundary and repeatable intimacy evaluation pack.
+- `scripts/companion_costs.py`, `scripts/run_companion_eval.py` — cost scenario and local live-evaluation runners.
 - `mouse-avatar.js` — reusable SVG mouse renderer.
 - `assets/bio-cyber-mouse-hero.webp` — landing hero generated for the pivot.
 - `assets/companion-*-signal.webp` — non-explicit chat picture beats.
