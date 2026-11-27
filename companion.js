@@ -17,7 +17,7 @@ const pictureScenes={
   fire:{src:'assets/scene-afterglow-fire.webp',label:'FIRESIDE AFTERGLOW'}
 };
 
-let selected='velvet',remaining=100,profile=null,memories=[],pendingMemory='';
+let selected='velvet',profile=null,memories=[],pendingMemory='';
 let pictureCue='',pictureQueued=false;
 let conversationSession=null;
 let transcript=[];
@@ -51,7 +51,7 @@ function addBubble(author,text,kind){
 function addTyping(){
   const article=document.createElement('article');article.className='bubble mouse typing';article.setAttribute('aria-label',profile.name+' is composing');article.textContent='•••';$('messages').append(article);$('messages').scrollTop=$('messages').scrollHeight;return article;
 }
-function sentCount(){return 100-remaining;}
+function sentCount(){return transcript.filter(item=>item.role==='user').length;}
 function phaseIndex(){const sent=sentCount();return sent<=1?0:sent<=4?1:sent<=7?2:3;}
 function updateArc(){document.querySelectorAll('#eveningArc span').forEach((item,index)=>item.classList.toggle('active',index===phaseIndex()));}
 function inferScene(){
@@ -143,14 +143,14 @@ $('quickStartForm').addEventListener('submit',async event=>{
 });
 
 $('composer').addEventListener('submit',event=>{
-  event.preventDefault();const input=$('messageInput'),text=input.value.trim();if(!text||remaining<1)return;
-  transcript.push({role:'user',content:text});addBubble('YOU',text,'user');input.value='';remaining-=1;$('quotaNumber').textContent=remaining;showMemoryProposal(possibleMemory(text));
+  event.preventDefault();const input=$('messageInput'),text=input.value.trim();if(!text)return;
+  transcript.push({role:'user',content:text});addBubble('YOU',text,'user');input.value='';showMemoryProposal(possibleMemory(text));
   AnonyConversation.observe(conversationSession,text);
   const requestsPicture=/\b(picture|photo|image|portrait|show me|let me see|send me)\b/i.test(text);
   if(/no (more )?(pictures|photos|images)|words only/i.test(text))profile.pictures=false;
   if(requestsPicture){profile.pictures=true;pictureCue=text.slice(0,120);}
   const typing=addTyping(),delay=Math.min(950,420+text.length*7);
-  setTimeout(async()=>{try{const reply=await companionReply(text);typing.remove();transcript.push({role:'assistant',content:reply});addBubble(profile.name,reply,'mouse');if(profile.pictures&&(requestsPicture||[4,8,12].includes(sentCount())))addPicture(requestsPicture?'requested in conversation':'a moment that grew from the conversation');}catch(error){typing.remove();remaining+=1;$('quotaNumber').textContent=remaining;addBubble('CONNECTION',`${error.message}. I won’t substitute a canned answer.`,'system');}},delay);
+  setTimeout(async()=>{try{const reply=await companionReply(text);typing.remove();transcript.push({role:'assistant',content:reply});addBubble(profile.name,reply,'mouse');if(profile.pictures&&(requestsPicture||[4,8,12].includes(sentCount())))addPicture(requestsPicture?'requested in conversation':'a moment that grew from the conversation');}catch(error){typing.remove();addBubble('CONNECTION',`${error.message}. I won’t substitute a canned answer.`,'system');}},delay);
 });
 
 $('acceptMemory').addEventListener('click',()=>{if(pendingMemory&&!memories.includes(pendingMemory))memories.push(pendingMemory);saveRelationship();showMemoryProposal('');renderMemories();});

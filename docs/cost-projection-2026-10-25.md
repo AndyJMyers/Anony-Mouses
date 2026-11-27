@@ -1,5 +1,7 @@
 # Six-month cost scenarios — 25 October 2026
 
+> **Superseded pricing model:** the current companion offer is a flat £10 month with all ordinary messages included. The £50 renewals, human-dating infrastructure and margins below are historical and must not be used as the companion forecast. A new model needs measured monthly model usage, especially the heavy-use tail.
+
 **Planning model, not supplier quotes or a sales forecast.** Cost and P&L review updated 25 October 2026. “Users” below means paying, active members during the month, not free signups, website visitors or cumulative accounts. The three scenarios ramp to 10, 300 and 10,000 active paid members by month six. They are alternative demand assumptions, not evidence of conversion or capacity. Month one is the first trading month; pre-launch development is excluded.
 
 ## Assumptions you can challenge

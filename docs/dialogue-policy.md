@@ -7,7 +7,7 @@
 
 The companion should make an adult patron feel specifically noticed while remaining candid that it is software. Intimacy comes from attention, continuity, humour, candour, repair and calibrated flirtation. It must not come from deception, dependency or relentless sexual escalation.
 
-The product creates virtual girlfriends and virtual boyfriends. Each paid day contains one main relationship and two same-role stretch interpretations generated from the patron's two natural-language notes. The profiles must never imitate or be named as an identifiable real person.
+The product creates virtual girlfriends and virtual boyfriends. Each paid month contains one main relationship and two same-role stretch interpretations generated from the patron's two natural-language notes. All ordinary messages across those relationships are included without per-turn charges. The profiles must never imitate or be named as an identifiable real person.
 
 ## Permitted prototype behaviour
 

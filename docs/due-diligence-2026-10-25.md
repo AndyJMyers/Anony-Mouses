@@ -8,7 +8,7 @@ This review uses official provider, regulator and government sources. Prices are
 
 UK, adults-only introductions/dating with a sexual focus; pseudonyms, clothed mouse portraits and approximate outward districts. No pornography or sexually explicit text, images or video, including in DMs; non-explicit private photographs are permitted after mutual acceptance. No escorts, paid sexual acts, creator-content sales or patron payouts. We investigate reports and credible concerns promptly, with controlled evidence access, rather than routinely reading private exchanges.
 
-One calendar month, paid upfront, manually renewed: **£50 planned standard / £20 website introductory / £10 invitation offer**. Activation may be deferred up to seven days. The invitation code is a demonstration, not a university partnership. Provider-hosted age assurance precedes access to real profiles/messages; payment precedes active membership. Calling this generic software, or relying on the explicit-content ban alone, would give providers an incomplete account of the business.
+> **Pivot update, 27 November 2026:** the current offer is a flat **£10 companion month with all ordinary messages included and no extra charges**. The £50/£20/invitation structure and human-profile flow in this dated review are superseded. Calling the intimate companion generic software would still give providers an incomplete account of the business.
 
 ## 1. Hosting: IO Zoom remains a candidate
 

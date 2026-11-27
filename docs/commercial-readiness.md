@@ -1,6 +1,6 @@
 # Commercial readiness: age, hosting and payments — 17 October 2026
 
-> **Historical research checkpoint.** The [25 October review](due-diligence-2026-10-25.md) and [current provider decision](provider-decision.md) supersede this assessment. Current offer: £50 planned standard / £20 website introductory / £10 invitation month; manual renewal, optional start within seven days. Age-only gate accepted 23 October; provider/method still unvalidated.
+> **Historical research checkpoint.** The [current membership decision](membership-offer.md) now sets a flat £10 companion month with all ordinary messages included and no extra charges. The human-dating scope and £50/£20/invitation structure below are superseded; supplier acceptance and age/payment questions remain useful research inputs.
 
 ## Outcome
 
@@ -35,7 +35,7 @@ USD supplier costs and GBP receipts remain separate; no live FX is assumed. At 1
 
 The 10% fallback rate is a scenario, not our measured rate. $0.15 is a document-module assumption, not a verified total fallback price; the full-KYC illustration is not a guaranteed upper bound. Retries, additional liveness/face matching, human review, tax and other modules can add costs. Configure no unnecessary AML/PEP, face search, behavioural tracking or marketing re-engagement just because bundled features exist. Provider-required controls must be evaluated rather than silently disabled.
 
-If both published high-risk annual scheme fees apply, $1,950/year is $162.50/month when spread for planning, potentially payable upfront. At only 100 members, that is material before processing fees. Reserves also tie up cash. **The £100 experiment remains possible for limited technical evaluation, not an established paid-launch budget.** The £1 day pass remains deferred; minimum ticket and fixed fees need a separate answer.
+If both published high-risk annual scheme fees apply, $1,950/year is $162.50/month when spread for planning, potentially payable upfront. At only 100 members, that is material before processing fees. Reserves also tie up cash. **The £100 experiment remains possible for limited technical evaluation, not an established paid-launch budget.** Minimum-ticket and fixed-fee treatment for the £10 month still needs a written answer.
 
 For comparison only, Stripe's standard UK-card headline rate is 1.5% + 20p, or 35p on £10; 100 such transactions would cost £35 before other charges. That arithmetic is **not an available offer for our service**, and scheme/high-risk terms must not be assumed included or waived. Do not put it in the launch forecast as an accepted rate.
 

@@ -9,7 +9,7 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 ## Demonstrated
 
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
-- One generated main relationship plus two generated same-role stretch possibilities, sharing a visible 100-message browser meter.
+- One generated main relationship plus two generated same-role stretch possibilities, presented under one all-in monthly membership without a consumer message meter.
 - Validated real outward postcode districts used as fictional atmosphere, without physical-distance or availability claims.
 - Real provider-neutral server gateway; no silent finite-state-machine fallback.
 - Standalone loopback server requiring only a private API key, not the legacy dating database.
@@ -31,10 +31,10 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 
 - Written model-provider acceptance of the intended adult companion scope.
 - A funded 34-turn live evaluation or measured 100-message cost distribution.
-- Server-side age assurance, authentication, 24-hour entitlement or transactional 100-message allowance.
+- Server-side age assurance, authentication, one-month entitlement or transparent production fair-use controls.
 - Production encrypted memory/transcript storage, retention, export or deletion.
 - Independent input/output moderation, safety-event handling or operator incident queue.
-- Payment-provider acceptance, checkout, refunds, chargebacks or viable £1 transaction economics.
+- Payment-provider acceptance, checkout, refunds, chargebacks or measured viability of the flat £10 monthly offer.
 - Production hosting, TLS, durable rate limits, monitoring, backups and restore evidence for the pivoted service.
 
 ## Next acceptance gate

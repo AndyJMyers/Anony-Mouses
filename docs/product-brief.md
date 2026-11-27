@@ -2,7 +2,7 @@
 
 ## Proposition
 
-An adults-only intimate fictional world of virtual girlfriends and boyfriends, all candid about being software. The patron writes two natural-language notes—one about themselves and one about who they want. The service creates one main partner and two stretch possibilities. The three relationships share up to 100 patron messages over 24 hours for £1 with no automatic renewal.
+An adults-only intimate fictional world of virtual girlfriends and boyfriends, all candid about being software. The patron writes two natural-language notes—one about themselves and one about who they want. The service creates one main partner and two stretch possibilities. £10 buys one calendar month across all three, with ordinary conversation and existing picture beats included and no extra charges. Renewal is explicit.
 
 **Brand line:** The relationship that admits it is artificial.
 
@@ -27,8 +27,8 @@ That removes marketplace liquidity and supply acquisition from launch. It does n
 3. Describe the girlfriend or boyfriend you want in natural language.
 4. Receive one main partner plus two distinct stretch interpretations, all explicitly synthetic.
 5. State or change boundaries and choose reviewed memory or incognito conversation.
-6. Purchase a one-day pass.
-7. Exchange up to 100 shared patron messages across the three relationships.
+6. Purchase one calendar month for £10.
+7. Talk naturally across the three relationships without a consumer message meter.
 8. Receive occasional cinematic picture beats consistent with the active companion.
 9. Review every proposed long-term memory.
 10. Export or erase conversation, memory and account data.
@@ -41,13 +41,13 @@ The interface must never obscure whether content is scripted, model-generated or
 
 ## Price
 
-£1 buys 24 hours, one main relationship, two stretch possibilities and up to 100 shared patron messages. It is a single purchase, not a subscription or auto-renewing trial. If fixed payment fees make £1 uneconomic, test £7/7-day and £30/30-day prepaid packs without changing the unit-price claim.
+£10 buys one calendar month, one main relationship, two stretch possibilities, ordinary conversation and existing picture beats. There are no message packs, paid boosts, premium turns or vulnerable-moment upsells. Each month is an explicit purchase in the current plan. Fair-use controls may stop automation or traffic that degrades the service, but must not become a hidden ordinary-conversation allowance.
 
 ## Measures
 
 - paid-day activation and completion;
 - messages per active day and response latency;
-- model cost per paid day at p50/p95;
+- model cost per active patron-month at p50/p95 and for the heavy-use tail;
 - voluntary second purchase after expiry;
 - memory proposal acceptance, correction and deletion;
 - complaints, refusals and safety interventions;

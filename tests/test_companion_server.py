@@ -12,7 +12,7 @@ def call(app,path='/',method='GET',payload=None,origin=None,peer='127.0.0.1'):
 class CompanionServerTests(unittest.TestCase):
     def test_health_is_explicitly_not_production(self):
         status,body=call(CompanionApp())
-        self.assertEqual(status,200);self.assertIn(b'The relationship',body)
+        self.assertEqual(status,200);self.assertIn(b'Never be lonely again',body)
         self.assertEqual(call(CompanionApp(),'/companion.html')[0],200)
         status,body=call(CompanionApp(),'/api/health')
         self.assertEqual((status,body['production_enabled']),(200,False))

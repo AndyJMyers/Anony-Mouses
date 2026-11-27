@@ -2,7 +2,7 @@
 
 **The relationship that admits it is artificial.**
 
-Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£1 for 24 hours and up to 100 shared patron messages**, paid once with no automatic renewal.
+Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£10 for one calendar month, all included, with no per-message charges, paid boosts or surprise extras**. Renewal remains an explicit choice.
 
 The strategic simplification is as important as the interface. This is no longer a dating marketplace that needs enough compatible humans in every postcode before it becomes useful. Customer number one can receive the complete experience immediately; customer number 1,000 does not depend on recruiting a matching supply of another 1,000 people. Acquisition still matters, but the cold-start problem is gone: there is one audience, one promise and one conversion journey.
 
@@ -16,7 +16,7 @@ The public GitHub Pages build is a transparent interface prototype. It cannot sa
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
 - A generated main partner and two generated stretch possibilities with distinct names, interests, temperaments and openings.
 - Optional tone, boundaries, memory and picture controls stay behind Fine-tune and Settings.
-- Chatbot-shaped model conversation with a 100-message meter.
+- Chatbot-shaped model conversation without a consumer message meter or paid turns.
 - A 100-direction conversation repertoire retained for evaluation and offline development—not used to impersonate live intelligence.
 - A provider-neutral `ai-client.js` adapter and real `/api/companion/respond` development gateway using the Responses API.
 - No silent scripted fallback: a missing or failed intelligence service is stated plainly and the patron’s message is not charged.
@@ -51,14 +51,14 @@ Intimacy is the product. The companion may become seductive and erotically charg
 
 | Offer | Proposed terms |
 | --- | --- |
-| One day | £1 paid once |
+| One month | £10 paid once |
 | Relationships | One main girlfriend/boyfriend plus two stretch possibilities |
-| Usage | Up to 100 shared messages sent by the patron |
-| Renewal | None automatically |
-| Trial | The £1 day is the trial |
-| Longer access | Consider £7 / 7 days and £30 / 30 days only if processor fixed fees make £1 transactions impractical |
+| Included | Ordinary conversation and existing picture beats; fair use applies |
+| Extra charges | None—no message packs, boosts or premium turns |
+| Renewal | Explicit monthly purchase; no automatic charge in the current plan |
+| Trial | No separate free or metered trial is promised |
 
-Retries and technical failures should not consume quota. The interface warns patrons as the daily message allowance runs down. Live pricing must include clear cancellation/refund information and must not use an invented higher reference price.
+Technical and anti-abuse limits must be proportionate and disclosed, never repackaged as paid conversation credits. Live pricing must include clear cancellation/refund information and must not use an invented higher reference price.
 
 ## Growth shape
 

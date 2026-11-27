@@ -16,9 +16,9 @@ Follow the [agreed non-explicit conduct/reporting policy](../README.md#conduct-p
 
 ## Commercial entry
 
-One page of details creates a pending account/profile draft, not public discovery access. The second entrance page explains the £50 standard month / £20 website introductory month, age-check handoff and payment. Age assurance completes before sensitive content access; payment clears before membership becomes active. Failed/abandoned checks do not publish the profile. The provider handoffs may involve their own screens; do not promise literally two screens end-to-end.
+One page of details creates a pending companion brief. The second entrance page explains the flat £10 month, all-in messaging, age-check handoff and payment. Age assurance completes before sensitive content access; payment clears before membership becomes active. The provider handoffs may involve their own screens; do not promise literally two screens end-to-end.
 
-A server-validated offer-bound £50 standard or £20 website introductory purchase grants one calendar month. A new/lapsed purchaser may choose a start up to seven days after payment; an early renewal preserves already-paid time. Month-end dates clip to the target month's last day. A new payment extends access; a duplicate event does not. Manual renewal only. The earlier £1/day ceiling is superseded by the [23 October offer](membership-offer.md). No automatic renewal; show the actual price/start/expiry before each purchase.
+A server-validated £10 purchase grants one calendar month. A new/lapsed purchaser may choose a start up to seven days after payment; an early renewal preserves already-paid time. Month-end dates clip to the target month's last day. A new payment extends access; a duplicate event does not. Manual renewal only; show the actual price, start and expiry before each purchase.
 
 ## Implementation order
 
@@ -34,7 +34,7 @@ A server-validated offer-bound £50 standard or £20 website introductory purcha
 
 **25 October:** PostgreSQL pooling/migrations, shared rate limits, bounded queries/expiry and encrypted portable backups/cross-engine restore are implemented and covered by the 48-test SQLite/PostgreSQL CI suite. Steps below describe production acceptance, not a claim that these foundations must be rebuilt. External media, isolated decoding, hosted retention/backup pruning, provider adapters and operational controls remain outstanding.
 
-The local core now creates unpaid accounts and tracks £50 standard / £20 website introductory calendar months and scheduled starts through an internal, idempotent payment ledger. The ledger is not a payment verification adapter. An operator-only local fixture command exercises it; no public API can grant access. Historical `trial_end` database fields are retained for compatibility but no longer confer membership.
+The legacy local dating core still tracks its older offer-specific calendar months through an internal, idempotent payment ledger. It is not yet the companion checkout and must be simplified to the flat £10 entitlement before reuse. The ledger is not a payment verification adapter; no public API can grant access.
 
 Before live payments the ledger needs durable provider/order reconciliation and refund/chargeback behavior, including retained/tombstoned financial event IDs after account deletion. The current development deletion behavior is not a production accounting policy.
 

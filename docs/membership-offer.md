@@ -1,12 +1,12 @@
-# Membership offer — agreed 23 October 2026
+# Membership offer — revised 27 November 2026
 
-This decision supersedes earlier £25 joining offers, the £10 standard monthly price and the £1/day ceiling. It applies to website and Android. The live member service is not open; public pages demonstrate the proposed offer and take no payments.
+This decision supersedes the £50 standard/£20 website/£10 invitation structure and the later £1 day-pass concept. The live companion service is not open; public pages demonstrate the proposed offer and take no payments.
 
 ## Price and purchase
 
-- **Standard: £50 for one calendar month. Website introductory offer: £20 for one calendar month. Example partner invitation: £10 for one calendar month.** Paid upfront, all core features included, with no per-message charge or automatic renewal. Necessary access/age-check costs must be included in the displayed consumer total, not surprise supplements.
-- No free trial. Each further month requires an explicit purchase at the price shown then. An offer purchase does not confer a perpetual discounted renewal rate. The website offer has no stated deadline yet. The example KEELE_SU_10 campaign ends at 23:59 UK time on 30 November 2026; it is not an agreed student union partnership. Display genuine campaign conditions before live sales; do not imply £50 is a previously charged price.
-- Sell service access and the possibility of meeting someone. No guaranteed introduction, response, partner, encounter or sexual outcome. No paid boosts, message credits or undisclosed feature fees in the core offer.
+- **Standard: £10 for one calendar month.** Paid upfront, all core companion features and ordinary conversation included, with no per-message charge, paid boost, premium turn or surprise supplement.
+- No free trial is promised. Each further month requires an explicit purchase in the current plan; there is no automatic charge.
+- Sell access to an artificial companion experience, not a guaranteed emotional, therapeutic or sexual outcome. Necessary access and age-check costs belong in the displayed total.
 - One calendar month starts at the agreed start time, not the first of a named month. Month-end dates clip to the next month's last valid day. The chosen start and exact expiry must appear before payment and in the receipt, with a clear timezone. The development ledger uses UTC timestamps; production should display them consistently for the patron.
 
 ## Start now, or within seven days
@@ -37,13 +37,13 @@ A little fizz in your cocktail. Choose your company, check that the ingredients 
 
 ## Consumer terms before live checkout
 
-Use “introductory launch offer” and “planned standard price £50”, rather than an unsupported crossed-out “was £50” or claimed saving. Establish genuine launch eligibility/end terms and actually honour the intended later price if advertised. Source: [ASA introductory-price guidance](https://www.asa.org.uk/advice-online/promotional-savings-claims.html).
+Present £10 as the actual monthly price, not a discount from an invented or uncharged reference price. Any future promotion needs genuine eligibility, duration and saving terms. Source: [ASA introductory-price guidance](https://www.asa.org.uk/advice-online/promotional-savings-claims.html).
 
 A seven-day deferred start does not remove statutory cancellation rights or reset the ordinary service-contract cancellation clock from purchase to activation. For a qualifying distance service contract, disclose the applicable cancellation/refund rights and obtain the required express request before starting within the cooling-off period. Merely beginning a month does not automatically extinguish all cancellation rights. Implement appropriate cancellation and any permitted proportionate charge calculation before taking money; neither exists in the development payment ledger. Sources: [Consumer Contracts Regulations, Part 3](https://www.legislation.gov.uk/uksi/2013/3134/part/3), [government guidance](https://assets.publishing.service.gov.uk/media/5a817b92ed915d74e33fe73a/bis-13-1368-consumer-contracts-information-cancellation-and-additional-payments-regulations-guidance.pdf). Confirm final legal classification/terms at launch; do not substitute draft future auto-renewal rules for this manually purchased month.
 
-## Invitation codes — development implementation
+## Legacy invitation codes — development implementation only
 
-`KEELE_SU_10` is a demonstrator, not an authorised Keele Students’ Union promotion. It reduces the website offer from £20 to a total £10 for one calendar month when purchased before 1 December 2026 00:00 UTC (the end of 30 November in UK time). Case-insensitive, one code per purchase and one redemption per account; no stacking, no automatic renewal. A shared code proves possession, not student status; no student card or university email is collected. Setting up a real partner campaign requires their agreement and final displayed conditions. The £50 amount is a planned standard price, not an asserted historical price.
+`KEELE_SU_10` remains in the legacy dating ledger as a test fixture, not a live discount or an authorised Keele Students’ Union promotion. The new public price is already £10, so this code must not be advertised or connected to companion checkout.
 
 The public preview calculates illustrative prices only. The authenticated local `/api/quote` endpoint checks the price, expiry and previous use. The trusted development payment ledger records the normalised code, checks the exact amount, serialises writes and enforces a unique account/code redemption. A duplicate payment event remains idempotent after expiry. Purchase deadline and activation are separate: an eligible purchase may start up to seven days later. Codes never grant access by themselves.
 

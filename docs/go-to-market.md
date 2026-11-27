@@ -24,9 +24,11 @@ Do not advertise “an AI chatbot.” Demonstrate the transformation:
 2. A vivid note about the person they want.
 3. The reveal of the main companion and two surprising alternatives.
 4. One exchange that calls back to a detail and feels personal rather than canned.
-5. The simple offer: £1, one day, 100 messages, no automatic renewal.
+5. The simple offer: £10, one calendar month, everything ordinary included, no extra charges.
 
 The two-note reveal is the repeatable creative format for the landing page, short video, founder demonstrations and referral previews.
+
+The likely early audience includes adults who want private evening titillation without the exposure, rejection or coordination of meeting a stranger. Speak to desire, privacy and ease—not intoxication. Do not target people because they are drunk, imply that impairment makes purchase or consent easier, or trigger spending prompts during emotionally or sexually charged moments. The flat monthly price means there is nothing else to sell once they enter.
 
 ## Route to 1,000
 
@@ -50,7 +52,7 @@ Put modest spend behind the strongest reveal creative and landing-page promise. 
 
 - visitor to completed two-note setup;
 - setup to first successful model reply;
-- patrons reaching 10, 30 and 60 messages;
+- patrons returning across 2, 7 and 21 days;
 - next-day satisfaction and referral intent;
 - voluntary second purchase after expiry;
 - cost per activated and repeat patron, not cost per click;
