@@ -6,9 +6,19 @@ An adults-only intimate fictional world of virtual girlfriends and boyfriends, a
 
 **Brand line:** The relationship that admits it is artificial.
 
+**Campaign territory:** Never be lonely again. Your perfect girl or boyfriend. Beauty and the beast, made personal.
+
 ## Emotional promise
 
 **A warm hug with a happy after.** The evening moves from arrival after a busy day, through food, drink, disrobing and erotic possibility, into conversation and closeness afterwards. The mouse provides focused, playful attention without pretending that a human is on the other side. It can sustain a character and remember patron-approved details while maintaining explicit truth about its artificial nature.
+
+“Never be lonely again” names the feeling we are selling: a reliably welcoming private channel at the end of the day. It is not a clinical promise, a claim of consciousness or an invitation to withdraw from human relationships. “Perfect” means made around the patron's stated taste and capable of growing through shared history—not endlessly agreeable, submissive or manipulative.
+
+## New business reality
+
+Anony-Mouses is a one-sided digital companion product, not a two-sided dating marketplace. It does not need public profiles, geographically balanced membership, reciprocal attraction, message acceptance or enough simultaneous users in each postcode. The first customer receives the same complete core experience as the thousandth.
+
+That removes marketplace liquidity and supply acquisition from launch. It does not remove the need to earn attention and trust. Growth can focus on a single, demonstrable conversion: two honest notes become a surprisingly personal companion. The initial route is small invited trials, founder-led demonstrations and reveal-style creative, then referrals and paid acquisition only after conversation quality and voluntary repeat purchase are proven.
 
 ## MVP journey
 
@@ -43,6 +53,9 @@ The interface must never obscure whether content is scripted, model-generated or
 - complaints, refusals and safety interventions;
 - refund and chargeback rate;
 - qualitative reports of seduction, repetition, manipulation and privacy.
+- setup-to-first-message activation and two-note completion;
+- referral intent and attributable invitations;
+- acquisition cost only after organic activation and repurchase are credible.
 
 ## Non-goals
 

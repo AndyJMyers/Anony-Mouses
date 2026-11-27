@@ -4,6 +4,8 @@
 
 Anony-Mouses is a coherent local model-backed virtual-girlfriend/boyfriend prototype and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
 
+The pivot also resolves the old marketplace cold start. A patron no longer waits for a compatible human, reciprocal interest or sufficient local density; the product can deliver its complete core value to customer one. Reaching the first 1,000 remains a marketing and retention job, but it is now one audience and one conversion journey rather than simultaneous recruitment of both sides of a market.
+
 ## Demonstrated
 
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.

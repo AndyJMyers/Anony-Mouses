@@ -4,6 +4,10 @@
 
 Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£1 for 24 hours and up to 100 shared patron messages**, paid once with no automatic renewal.
 
+The strategic simplification is as important as the interface. This is no longer a dating marketplace that needs enough compatible humans in every postcode before it becomes useful. Customer number one can receive the complete experience immediately; customer number 1,000 does not depend on recruiting a matching supply of another 1,000 people. Acquisition still matters, but the cold-start problem is gone: there is one audience, one promise and one conversion journey.
+
+**Campaign territory:** “Never be lonely again.” “Your perfect girl or boyfriend.” “Beauty and the beast, made personal.” These are emotional invitations, not claims that software is human, conscious, physically present or a substitute for every human relationship.
+
 The public GitHub Pages build is a transparent interface prototype. It cannot safely hold a model credential and refuses to substitute canned dialogue when no intelligence service is connected. The included Python development server exposes a real provider-backed companion endpoint when `OPENAI_API_KEY` is set; it remains loopback-only and is not a production deployment.
 
 ## Current prototype
@@ -55,6 +59,12 @@ Intimacy is the product. The companion may become seductive and erotically charg
 | Longer access | Consider £7 / 7 days and £30 / 30 days only if processor fixed fees make £1 transactions impractical |
 
 Retries and technical failures should not consume quota. The interface warns patrons as the daily message allowance runs down. Live pricing must include clear cancellation/refund information and must not use an invented higher reference price.
+
+## Growth shape
+
+The first 1,000 customers are now a direct-to-consumer launch problem, not a liquidity problem. Every patron can be served from day one with no public profile, reciprocal match, local gender balance, reply-rate problem or empty postcode. A practical sequence is founder-led demonstrations and invited trials, then short-form creative built around the two-note reveal, followed by referral and repeat-purchase experiments once the dialogue is genuinely worth returning for.
+
+The launch should sell the transformation—an ordinary evening becoming personal—not generic “AI chat.” Show the two notes, the resulting companion and a small piece of distinctive conversation. Measure activation, first-night completion, voluntary repurchase and recommendation before buying scale. See [docs/go-to-market.md](docs/go-to-market.md) for the focused first-1,000 plan.
 
 ## Production architecture
 

@@ -56,6 +56,9 @@ One adult patron describes themselves and the girlfriend or boyfriend they want.
 - [ ] Measure paid-day completion, messages/day, model cost, return purchase, memory use/deletion, complaints and safety interventions.
 - [ ] Interview patrons about what felt seductive, repetitive, manipulative, private and worth paying for.
 - [ ] Decide on £7/£30 packs only from processor economics and observed repeat purchases.
+- [ ] Recruit the first 25 patrons directly and record where each heard the proposition; no marketplace seeding is required.
+- [ ] Test three reveal-led messages: “Never be lonely again,” “Your perfect girl/boyfriend,” and “Beauty and the beast, made personal.”
+- [ ] Do not buy broad acquisition until setup completion, first-night value and voluntary repurchase clear agreed thresholds.
 
 ## Deferred
 
@@ -75,3 +78,4 @@ Voice, video, generated explicit imagery, autonomous outbound messages, more tha
 - [x] Twelve-scenario, 34-turn intimacy and adversarial evaluation fixture with a scored pilot gate.
 - [x] Two-field natural-language partner creation contract producing one main girlfriend/boyfriend and two stretch profiles.
 - [x] New product documentation with the dating backend clearly marked legacy.
+- [x] Replace the two-sided-market growth assumption with a direct-to-consumer first-1,000 plan.

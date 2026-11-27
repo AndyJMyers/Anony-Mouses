@@ -1,5 +1,7 @@
 # Hosting and growth due diligence
 
+> **Companion pivot update — 27 November 2026:** Anony-Mouses no longer needs a human dating marketplace. There is no local-profile supply, reciprocal matching or postcode-liquidity problem: every new patron can receive a complete virtual companion immediately. The first 1,000 customers are therefore a direct acquisition and retention challenge, not a two-sided-market seeding exercise. The infrastructure scaling principles below remain useful; references to human discovery and patron-uploaded images describe the legacy architecture.
+
 Reviewed 14 October 2026. This is a researched architecture recommendation, **not** a load-tested capacity guarantee or an approved hosting contract.
 
 ## Recommendation
