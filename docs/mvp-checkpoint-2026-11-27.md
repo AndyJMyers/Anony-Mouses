@@ -20,6 +20,7 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 - Twelve machine-readable evaluation scenarios with 34 patron turns and an explicit human scoring gate.
 - Token usage returned by the development gateway and a deterministic cost estimator.
 - Full-allowance planning scenario: 1,000 messages, 45 user tokens, 90 reply tokens, 900 instruction tokens and 20-message rolling context estimates **$5.3873 on Sol** and **$21.5490 on Astra**, excluding profile creation, reasoning variation and all non-model costs.
+- Working commercial case: 1,000 subscribers exchanging 200 messages each way produces £25,000 gross monthly receipts. After VAT, conservative variable placeholders and a £5,000 fixed operation, the planning result is **£10,557/month on Sol** or **£8,229/month on Astra**, before customer acquisition and profit tax.
 
 ## Verified
 

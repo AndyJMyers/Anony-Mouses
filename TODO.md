@@ -75,7 +75,7 @@ Voice, video, generated explicit imagery, autonomous outbound messages, more tha
 - [x] Artificial/non-conscious disclosure and non-therapy limitation.
 - [x] Standalone loopback companion server that requires no legacy dating database.
 - [x] Bounded model context, output cap, token-usage reporting and truthful provider-error handling.
-- [x] Reproducible 100-message cost estimator with Sol/Astra comparison.
+- [x] Reproducible configurable cost estimator defaulting to the 1,000-message allowance, with Sol/Astra and 1,000-subscriber working cases.
 - [x] Twelve-scenario, 34-turn intimacy and adversarial evaluation fixture with a scored pilot gate.
 - [x] Two-field natural-language partner creation contract producing one main girlfriend/boyfriend and two stretch profiles.
 - [x] New product documentation with the dating backend clearly marked legacy.

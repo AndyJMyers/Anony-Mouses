@@ -70,7 +70,7 @@ The first 1,000 customers are now a direct-to-consumer launch problem, not a liq
 
 The launch should sell the transformation—an ordinary evening becoming personal—not generic “AI chat.” Show the two notes, the resulting companion and a small piece of distinctive conversation. Measure activation, first-night completion, voluntary repurchase and recommendation before buying scale. See [docs/go-to-market.md](docs/go-to-market.md) for the focused first-1,000 plan.
 
-The dated [£25/1,000-message unit-economics sketch](docs/unit-economics-2026-11-27.md) models the full allowance, VAT and deliberately conservative placeholder operating costs. It is a planning checkpoint, not a provider quote or profit forecast.
+The dated [£25/1,000-message unit-economics sketch](docs/unit-economics-2026-11-27.md) models the full allowance plus a working case of 1,000 subscribers exchanging 200 messages each way. It includes VAT, Sol/Astra API exposure, conservative operating placeholders, break-even and acquisition payback. It is a planning checkpoint, not a provider quote or profit forecast.
 
 ## Production architecture
 
