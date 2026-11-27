@@ -48,11 +48,11 @@ Sources:
 - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/
 - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-are-the-conditions-for-processing/
 
-## Provider enquiry brief — ready to adapt, not sent
+## Provider enquiry brief — historical, do not send
 
-Anony-Mouses is a proposed UK adults-only dating service with a sexual focus. Patrons use pseudonyms, an outward postcode and a profile image, and exchange private text and images after a conversation request is accepted. Identities presented to other patrons are unverified. The intended membership is £10 for a calendar month paid up front, with an explicit new purchase for each renewal and no public free trial. A possible day pass is capped at £1/day and is not yet enabled. Ordinary messages expire after 14 days; up to 100 messages per patron may be retained as keepsakes. Blocking, reporting, account deletion and separate reported-content retention are planned.
+The former human-dating enquiry has been retired. Anony-Mouses is now a private adults-only virtual-companion service: a patron describes themselves and the girlfriend or boyfriend they want, then spends time with one main artificial companion and two stretch interpretations. There are no human profiles, introductions or patron-to-patron messages. The proposed purchase is **£25 for one calendar month with 1,000 patron messages shared across the three companions**. There is no day pass, automatic renewal, top-up or paid boost.
 
-Please assess whether you support this model, including the intended possibility of consensual explicit private image exchanges. Specify required age assurance, content moderation/verification, merchant identity checks, permitted countries, retention requirements, fee/reserve structure and integration options. Please distinguish the patron's public pseudonym from any identity information required by your service.
+Use the maintained [provider enquiries](provider-enquiries.md) for any supplier contact. They disclose the artificial-companion model, likely intimate dialogue and imagery, current price, message allowance, age-assurance needs and present implementation limits.
 
 No enquiry has been sent, no account opened and no fees committed. Founder identity/business details and a final content policy are needed for actual onboarding.
 
