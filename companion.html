@@ -20,35 +20,21 @@
     <section class="quick-start" id="setupScreen">
       <div class="setup-copy">
         <p class="index">YOUR EVENING</p>
-        <h1>Who would you like to meet?</h1>
-        <p>Choose a mouse, tell them your name, and start talking. Everything else can wait.</p>
-      </div>
-
-      <div class="shell-picker" role="radiogroup" aria-label="Choose your companion">
-        <button class="shell active" type="button" data-shell="velvet" role="radio" aria-checked="true"><span class="shell-image" id="shellVelvet"></span><b>VELVET</b><small>Warm · poised</small></button>
-        <button class="shell" type="button" data-shell="cipher" role="radio" aria-checked="false"><span class="shell-image" id="shellCipher"></span><b>CIPHER</b><small>Witty · direct</small></button>
-        <button class="shell" type="button" data-shell="moss" role="radio" aria-checked="false"><span class="shell-image" id="shellMoss"></span><b>MOSS</b><small>Patient · tender</small></button>
+        <h1>Tell us who you’re looking for.</h1>
+        <p>Two honest notes are enough. We’ll make the main relationship and two stretch possibilities around what you tell us.</p>
       </div>
 
       <form id="quickStartForm" class="quick-start-form">
-        <label class="name-field"><span>What should they call you?</span><input id="patronName" name="patron" maxlength="24" placeholder="Your chosen name" autocomplete="nickname" required autofocus></label>
+        <label class="partner-brief"><span>A bit about you</span><textarea id="selfBrief" name="aboutYou" maxlength="600" rows="5" placeholder="I’m Andy, around GU2. Long days, dry humour, motor racing, red wine, and I like somebody who can draw me out without interrogating me…" required autofocus></textarea><small>A chosen name and broad postcode district are useful. Never enter an address, surname, workplace or contact details.</small></label>
+        <label class="partner-brief"><span>Who do you want to spend time with?</span><textarea id="partnerBrief" name="aboutPartner" maxlength="600" rows="5" placeholder="A girlfriend who loves the Isle of Man TT, dresses beautifully, has a life of her own and won’t agree with everything I say…" required></textarea><small>Say girlfriend or boyfriend, then describe interests, temperament, style, flirtation and contradictions in your own words.</small></label>
         <label class="compact-consent"><input id="consentCheck" type="checkbox" required><span>I’m 18+ and understand this is fictional software, not a human or conscious being.</span></label>
-        <button class="button start-button" type="submit">Meet <span id="startName">Velvet</span></button>
-        <details class="fine-tune">
-          <summary>Fine-tune first <small>optional</small></summary>
-          <div class="fine-tune-grid">
-            <label>Rename your mouse<input id="companionName" name="name" maxlength="24" value="Velvet"></label>
-            <label>Conversation style<select name="tone"><option value="warm">Warm and attentive</option><option value="playful">Playful and teasing</option><option value="direct">Direct and confident</option><option value="strange">Strange and poetic</option></select></label>
-            <label class="wide-field">Never introduce<textarea name="limits" maxlength="180" placeholder="Any topics or dynamics that are off limits"></textarea></label>
-            <label class="toggle-line"><input name="memory" type="checkbox" checked> Offer visible memories saved on this device</label>
-            <label class="toggle-line"><input name="pictures" type="checkbox" checked> Let pictures appear naturally</label>
-          </div>
-        </details>
+        <button class="button start-button" type="submit">Make the connection</button>
+        <p class="setup-error" id="setupError" hidden></p>
       </form>
     </section>
 
     <section class="chat-panel" id="chatPanel" hidden>
-      <aside class="companion-rail"><div class="live-portrait" id="livePortrait"></div><div class="identity"><h2 id="liveName">Velvet</h2><small id="liveTraits">Warm · poised</small></div></aside>
+      <aside class="companion-rail"><div class="live-portrait" id="livePortrait"></div><div class="identity"><p id="liveRole">GIRLFRIEND / MAIN</p><h2 id="liveName">Velvet</h2><small id="liveTraits">Style · stockings · high heels</small></div></aside>
       <div class="conversation">
         <div class="conversation-top"><div><p class="index">JUST THE TWO OF YOU</p><h1 id="conversationTitle">Velvet</h1></div><button class="more-button" id="openSettings" type="button" aria-label="Conversation controls">•••</button></div>
         <div class="messages" id="messages" role="log" aria-live="polite"></div>
@@ -64,6 +50,7 @@
     <label>Conversation style<select id="settingsTone"><option value="warm">Warm and attentive</option><option value="playful">Playful and teasing</option><option value="direct">Direct and confident</option><option value="strange">Strange and poetic</option></select></label>
     <label>Never introduce<textarea id="settingsLimits" maxlength="180" placeholder="Topics or dynamics that are off limits"></textarea></label>
     <label class="toggle-line"><input id="settingsMemory" type="checkbox"> Offer visible memories saved on this device</label><label class="toggle-line"><input id="settingsPictures" type="checkbox"> Let pictures appear naturally</label>
+    <div class="stretch-panel"><p class="index">YOUR THREE CONNECTIONS</p><div id="stretchList"></div></div>
     <button class="ghost-button memory-review" id="openMemory" type="button">Review remembered details <span id="memoryCount">0</span></button>
     <button class="button dialog-save" id="saveSettings" type="button">Save settings</button>
   </dialog>

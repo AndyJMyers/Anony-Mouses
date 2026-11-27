@@ -1,7 +1,7 @@
 import io, json, os, unittest
 from urllib.error import HTTPError
 from unittest.mock import patch
-from backend.companion import CompanionError, respond
+from backend.companion import CompanionError, create_profile, respond
 
 class FakeResponse:
     def __init__(self,payload):self.payload=payload
@@ -59,5 +59,22 @@ class CompanionGatewayTests(unittest.TestCase):
         with patch.dict(os.environ,{'OPENAI_API_KEY':'test'},clear=True):
             with self.assertRaises(CompanionError) as caught:respond(sample(),lambda *_args,**_kwargs:(_ for _ in ()).throw(failure))
         self.assertEqual((caught.exception.status,caught.exception.message),(503,'Companion provider credit is unavailable'))
+
+    def test_creates_main_and_two_stretches_from_two_notes(self):
+        captured={};created={'role':'girlfriend','district':'GU2','patron_name':'Andy','main':{'name':'Rae','traits':'Dry · fearless','interests':'Isle of Man TT, old films','opening':'Helmet is away. Tell me about your day.'},'stretches':[{'name':'Velvet','traits':'Poised · teasing','interests':'Stockings, high heels, jazz','opening':'You made it. Come closer.'},{'name':'Mara','traits':'Quiet · contrary','interests':'Books, rain, late trains','opening':'I kept the quiet corner for us.'}]}
+        def opener(request,timeout):
+            captured['body']=json.loads(request.data)
+            return FakeResponse({'output':[{'type':'message','content':[{'type':'output_text','text':json.dumps(created)}]}]})
+        data={'protocol':'anony-companion-v1','adult':True,'aboutYou':'I am Andy near GU2 and I like racing and dry humour.','aboutPartner':'A girlfriend who loves the TT and has her own opinions.'}
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test'},clear=True):result=create_profile(data,opener)
+        self.assertEqual((result['role'],result['district'],result['patronName']),('girlfriend','GU2','Andy'))
+        self.assertEqual([result['main']['name'],*[item['name'] for item in result['stretches']]],['Rae','Velvet','Mara'])
+        self.assertIn('about_patron',captured['body']['input'])
+
+    def test_creator_requires_two_meaningful_notes(self):
+        data={'protocol':'anony-companion-v1','adult':True,'aboutYou':'Too short','aboutPartner':'A boyfriend who likes music and quiet evenings.'}
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test'},clear=True):
+            with self.assertRaises(CompanionError) as caught:create_profile(data,lambda *_args,**_kwargs:None)
+        self.assertEqual(caught.exception.status,400)
 
 if __name__=='__main__':unittest.main()

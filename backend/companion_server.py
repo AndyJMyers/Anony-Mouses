@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from .companion import CompanionError, respond
+from .companion import CompanionError, create_profile, respond
 
 ASSETS={
     '/':('index.html','text/html; charset=utf-8'),
@@ -27,8 +27,8 @@ ASSETS={
     '/assets/scene-afterglow-fire.webp':('assets/scene-afterglow-fire.webp','image/webp')}
 
 class CompanionApp:
-    def __init__(self,origin='http://127.0.0.1:8080',responder=respond,clock=time.time):
-        self.origin,self.responder,self.clock=origin,responder,clock
+    def __init__(self,origin='http://127.0.0.1:8080',responder=respond,creator=create_profile,clock=time.time):
+        self.origin,self.responder,self.creator,self.clock=origin,responder,creator,clock
         self.root=Path(__file__).resolve().parent.parent
         self.attempts=defaultdict(deque);self.lock=threading.Lock()
 
@@ -55,7 +55,7 @@ class CompanionApp:
                 filename,mime=ASSETS[path];body=(self.root/filename).read_bytes()
                 start('200 OK',self._headers(mime,len(body)));return [body]
             if path=='/api/health' and method=='GET':result={'status':'local-companion-development','production_enabled':False}
-            elif path=='/api/companion/respond' and method=='POST':
+            elif path in ('/api/companion/respond','/api/companion/create') and method=='POST':
                 if env.get('HTTP_ORIGIN') not in (None,self.origin):raise CompanionError(403,'Unexpected origin')
                 if env.get('CONTENT_TYPE','').split(';')[0]!='application/json':raise CompanionError(415,'Use application/json')
                 try:length=int(env.get('CONTENT_LENGTH') or '0')
@@ -65,7 +65,7 @@ class CompanionApp:
                 except (ValueError,UnicodeError):raise CompanionError(400,'Invalid JSON')
                 if not isinstance(data,dict):raise CompanionError(400,'JSON object required')
                 if not self._allow(env.get('REMOTE_ADDR','unknown')):raise CompanionError(429,'Try again later')
-                result=self.responder(data)
+                result=(self.creator if path.endswith('/create') else self.responder)(data)
             else:raise CompanionError(404,'Page unavailable')
         except CompanionError as error:status,result=error.status,{'error':error.message}
         except Exception:status,result=500,{'error':'Local companion service error'}

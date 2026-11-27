@@ -4,7 +4,7 @@
 
 ## MVP definition
 
-One adult patron creates one synthetic mouse companion, sets boundaries, pays for a day, exchanges up to 100 text messages, receives occasional non-explicit cinematic picture beats, reviews proposed memories, and can erase the conversation/account. The companion always discloses that it is artificial.
+One adult patron describes themselves and the girlfriend or boyfriend they want. The service creates one main synthetic partner and two stretch possibilities set in a broad fictional postcode district. They share one 100-message day. The patron can set boundaries, receive occasional non-explicit cinematic picture beats, review proposed memories and erase the conversation/account. Every companion discloses that it is artificial.
 
 ## 1. Commercial feasibility — release blockers
 
@@ -19,7 +19,7 @@ One adult patron creates one synthetic mouse companion, sets boundaries, pays fo
 ## 2. Companion service
 
 - [ ] Extract reusable identity, sessions, encryption, PostgreSQL, migrations, payment-event and backup code from the legacy dating service.
-- [ ] Add companion, configuration, consent-version, session-day, quota, message, summary, memory-proposal and safety-event models.
+- [ ] Add patron brief, three-part companion roster, configuration, consent-version, session-day, shared quota, message, summary, memory-proposal and safety-event models.
 - [x] Implement a provider-neutral development model gateway; keep provider credentials and raw diagnostic payloads out of the repository. Production authentication and entitlement remain open.
 - [ ] Enforce the 100-patron-message allowance transactionally; do not count failed requests or internal retries.
 - [ ] Bound response length and context; summarise without silently converting sensitive details into permanent memory.
@@ -59,7 +59,7 @@ One adult patron creates one synthetic mouse companion, sets boundaries, pays fo
 
 ## Deferred
 
-Voice, video, generated explicit imagery, autonomous outbound messages, multiple simultaneous companions, native Android, user-created public bots, user-to-user sharing, automatic renewal and therapy/wellness positioning.
+Voice, video, generated explicit imagery, autonomous outbound messages, more than the included three relationships, native Android, user-created public bots, user-to-user sharing, automatic renewal and therapy/wellness positioning.
 
 ## Implemented in the pivot prototype
 
@@ -73,4 +73,5 @@ Voice, video, generated explicit imagery, autonomous outbound messages, multiple
 - [x] Bounded model context, output cap, token-usage reporting and truthful provider-credit failure.
 - [x] Reproducible 100-message cost estimator with Sol/Astra comparison.
 - [x] Twelve-scenario, 34-turn intimacy and adversarial evaluation fixture with a scored pilot gate.
+- [x] Two-field natural-language partner creation contract producing one main girlfriend/boyfriend and two stretch profiles.
 - [x] New product documentation with the dating backend clearly marked legacy.

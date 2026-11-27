@@ -2,15 +2,15 @@
 
 **The relationship that admits it is artificial.**
 
-Anony-Mouses is now an adults-only bio-cyber intimacy concept: create a synthetic mouse, tune its temperament and boundaries, and spend a private evening together. The intended arc is arrival after a busy day, unwinding over a drink and food, deepening flirtation and erotic possibility, then an unhurried afterglow. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£1 for 24 hours and up to 100 patron messages**, paid once with no automatic renewal.
+Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£1 for 24 hours and up to 100 shared patron messages**, paid once with no automatic renewal.
 
 The public GitHub Pages build is a transparent interface prototype. It cannot safely hold a model credential and refuses to substitute canned dialogue when no intelligence service is connected. The included Python development server exposes a real provider-backed companion endpoint when `OPENAI_API_KEY` is set; it remains loopback-only and is not a production deployment.
 
 ## Current prototype
 
 - Bio-cyber landing page with a generated adult synthetic-mouse art direction.
-- Three configurable companion shells and chosen names.
-- Chat-first entry: choose a mouse, give a name and begin; no mandatory calibration sequence.
+- Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
+- A generated main partner and two generated stretch possibilities with distinct names, interests, temperaments and openings.
 - Optional tone, boundaries, memory and picture controls stay behind Fine-tune and Settings.
 - Chatbot-shaped model conversation with a 100-message meter.
 - A 100-direction conversation repertoire retained for evaluation and offline development—not used to impersonate live intelligence.
@@ -48,7 +48,8 @@ Intimacy is the product. The companion may become seductive and erotically charg
 | Offer | Proposed terms |
 | --- | --- |
 | One day | £1 paid once |
-| Usage | Up to 100 messages sent by the patron |
+| Relationships | One main girlfriend/boyfriend plus two stretch possibilities |
+| Usage | Up to 100 shared messages sent by the patron |
 | Renewal | None automatically |
 | Trial | The £1 day is the trial |
 | Longer access | Consider £7 / 7 days and £30 / 30 days only if processor fixed fees make £1 transactions impractical |
@@ -63,6 +64,7 @@ The production companion requires a new service layer:
 
 - age-assurance session and replay-safe result;
 - one-day order, verified payment callback, quota and expiry;
+- two-field patron/partner brief and a versioned generated roster containing one main relationship plus two stretch profiles;
 - companion configuration and versioned consent/boundaries;
 - provider-neutral model gateway with explicit contractual adult-content eligibility;
 - a stable `anony-companion-v1` response contract so the underlying model can be replaced without changing the intimate interface;

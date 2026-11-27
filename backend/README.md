@@ -13,6 +13,8 @@ python -m backend.companion_server
 
 Open `http://127.0.0.1:8080/companion.html`. It needs no dating database or `ANONY_MOUSE_DATA_KEY`, listens only on loopback, and exposes no production mode.
 
+The setup uses `POST /api/companion/create`: two bounded natural-language notes produce one main virtual girlfriend/boyfriend and two stretch profiles. `POST /api/companion/respond` then runs the active relationship. Both are local development routes; creation and replies fail truthfully when provider credit is unavailable.
+
 ## Implemented and tested
 
 - Persistent pseudonymous accounts; scrypt password hashes, opaque sessions and CSRF tokens.

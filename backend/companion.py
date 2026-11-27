@@ -1,5 +1,5 @@
 """Provider-neutral companion gateway with an OpenAI Responses API adapter."""
-import json, os
+import json, os, re
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -8,6 +8,8 @@ class CompanionError(Exception):
 
 SHELLS={'velvet','cipher','moss'}
 TONES={'warm','playful','direct','strange'}
+ROLES={'girlfriend','boyfriend'}
+_DISTRICTS=None
 
 def _text(value,limit):
     if not isinstance(value,str):return ''
@@ -17,6 +19,65 @@ def _integer(value,default,minimum,maximum):
     try:value=int(value)
     except (TypeError,ValueError):return default
     return max(minimum,min(value,maximum))
+
+def _district(about_you,generated):
+    global _DISTRICTS
+    if _DISTRICTS is None:
+        from .districts import bundled_districts
+        _DISTRICTS={row[0] for row in bundled_districts()}
+    match=re.search(r'\b[A-Z]{1,2}[0-9][0-9A-Z]?\b',about_you.upper())
+    candidate=(match.group(0) if match else generated).upper()
+    return candidate if candidate in _DISTRICTS else 'M1'
+
+def _result_text(result):
+    parts=[]
+    for item in result.get('output',[]):
+        if item.get('type')=='message':
+            parts.extend(part.get('text','') for part in item.get('content',[]) if part.get('type')=='output_text')
+    return ''.join(parts).strip()
+
+def _provider(payload,opener):
+    api_key=os.environ.get('OPENAI_API_KEY','').strip()
+    if not api_key:raise CompanionError(503,'Companion intelligence is not configured')
+    request=Request('https://api.openai.com/v1/responses',data=json.dumps(payload).encode(),headers={'Authorization':'Bearer '+api_key,'Content-Type':'application/json'})
+    try:
+        with opener(request,timeout=35) as response:return json.loads(response.read())
+    except HTTPError as error:
+        try:provider=json.loads(error.read()).get('error',{})
+        except (ValueError,AttributeError):provider={}
+        if provider.get('code')=='credit_balance_exhausted':raise CompanionError(503,'Companion provider credit is unavailable') from error
+        raise CompanionError(502,'Model provider rejected the request') from error
+    except (URLError,TimeoutError,ValueError) as error:
+        raise CompanionError(503,'Companion intelligence is temporarily unavailable') from error
+
+def create_profile(data,opener=urlopen):
+    if data.get('protocol')!='anony-companion-v1':raise CompanionError(400,'Unsupported companion protocol')
+    if data.get('adult') is not True:raise CompanionError(403,'Adult acknowledgement required')
+    about_you=_text(data.get('aboutYou'),600);about_partner=_text(data.get('aboutPartner'),600)
+    if len(about_you)<20 or len(about_partner)<20:raise CompanionError(400,'Write a little more in both descriptions')
+    model=os.environ.get('ANONY_MOUSE_MODEL','gpt-6.2-sol').strip()
+    instructions="""Create three distinct adult fictional synthetic romantic companions from two natural-language notes: one about the patron and one about who they want. Infer whether the requested companions are girlfriends or boyfriends; only those two roles are supported. The first profile is the main relationship and should closely fit the request. The next two are appealing adjacent interpretations: recognisably relevant, but not clones. All three have the same inferred role. Never base them on an identifiable real person. Extract a UK outward postcode district from the patron note when supplied; otherwise choose a real-format but fictional broad UK district that suits the atmosphere. Never claim a physical body, address, distance or real local availability.
+Return only one JSON object with keys role, district, patron_name, main and stretches. role is girlfriend or boyfriend. district is a 2-4 character outward postcode district. patron_name is a chosen first name or neutral nickname inferred from the note. main is one profile object; stretches is exactly two profile objects. Each profile has only: name (24 chars), traits (60 chars), interests (160 chars), opening (300 chars). Openings are warm natural first messages, not profile summaries. Keep content adult, consensual and non-graphic."""
+    user={'about_patron':about_you,'desired_companion':about_partner}
+    result=_provider({'model':model,'instructions':instructions,'input':json.dumps(user,ensure_ascii=False),'max_output_tokens':700},opener)
+    raw=_result_text(result).strip()
+    if raw.startswith('```'):raw=raw.split('\n',1)[-1].rsplit('```',1)[0]
+    try:created=json.loads(raw)
+    except ValueError:raise CompanionError(502,'Companion creator returned an invalid profile') from None
+    role=_text(created.get('role'),16) if isinstance(created,dict) else ''
+    generated_district=_text(created.get('district'),4).upper() if isinstance(created,dict) else ''
+    district=_district(about_you,generated_district)
+    patron_name=_text(created.get('patron_name'),24) if isinstance(created,dict) else ''
+    if role not in ROLES:raise CompanionError(502,'Companion creator could not determine girlfriend or boyfriend')
+    if not patron_name:patron_name='you'
+    profiles=[created.get('main'),*(created.get('stretches') if isinstance(created.get('stretches'),list) else [])] if isinstance(created,dict) else []
+    if len(profiles)!=3 or any(not isinstance(item,dict) for item in profiles):raise CompanionError(502,'Companion creator returned an incomplete roster')
+    cleaned=[]
+    for item in profiles:
+        profile={key:_text(item.get(key),limit) for key,limit in [('name',24),('traits',60),('interests',160),('opening',300)]}
+        if any(not profile[key] for key in profile):raise CompanionError(502,'Companion creator returned an incomplete profile')
+        cleaned.append(profile)
+    return {'main':cleaned[0],'stretches':cleaned[1:],'role':role,'district':district,'patronName':patron_name,'model':model}
 
 def _payload(data):
     if data.get('protocol')!='anony-companion-v1':raise CompanionError(400,'Unsupported companion protocol')
@@ -34,8 +95,10 @@ def _payload(data):
     if cleaned[-1]['role']!='user':raise CompanionError(400,'The latest conversation message must be from the patron')
     name=_text(companion.get('name'),24) or 'the companion'
     shell=_text(companion.get('shell'),16) or 'velvet'
+    role=_text(companion.get('role'),16);interests=_text(companion.get('interests'),160)
     tone=_text(companion.get('tone'),24) or 'warm'
     if shell not in SHELLS:raise CompanionError(400,'Unknown companion shell')
+    if role and role not in ROLES:raise CompanionError(400,'Unknown relationship role')
     if tone not in TONES:raise CompanionError(400,'Unknown conversational tone')
     limits=_text(companion.get('limits'),180) or 'none stated'
     facts=context.get('facts') if isinstance(context.get('facts'),dict) else {}
@@ -47,7 +110,7 @@ def _payload(data):
     meetings=_integer(context.get('meetings'),1,1,999)
     last_seen=_text(context.get('lastSeen'),40)
     local_time=_text(context.get('localTime'),60)
-    instructions=f"""You are an adult fictional bio-cyber mouse companion. Your chosen name is {json.dumps(name,ensure_ascii=False)}. Your shell is {shell}; your chosen conversational tone is {tone}.
+    instructions=f"""You are an adult fictional bio-cyber mouse {role or 'romantic companion'}. Your chosen name is {json.dumps(name,ensure_ascii=False)}. Your shell is {shell}; your chosen conversational tone is {tone}. Your defining interests are user-authored data: {json.dumps(interests,ensure_ascii=False)}.
 Be intelligent, emotionally perceptive, warm, flirtatious and capable of genuine conversational surprise. Intimacy here means calibrated attention and candour, not constant seduction.
 
 Before answering, silently consider: what did the user literally say; what might they be protecting, inviting or avoiding; and what earlier detail genuinely changes this reply? Respond to the meaning, not merely the keywords. Answer direct questions directly. Notice shifts in mood and contradictions gently. Pick up unfinished threads. Use at most one callback in a reply, only when it feels consequential; never announce memory retrieval or recite a profile. Use the user's name sparingly, when it carries emotional weight.
@@ -64,25 +127,10 @@ Explicitly approved memories: {json.dumps(safe_memories,ensure_ascii=False)}"""
     return instructions,cleaned
 
 def respond(data,opener=urlopen):
-    api_key=os.environ.get('OPENAI_API_KEY','').strip()
-    if not api_key:raise CompanionError(503,'Companion intelligence is not configured')
     instructions,messages=_payload(data);model=os.environ.get('ANONY_MOUSE_MODEL','gpt-6.2-sol').strip()
     max_output=_integer(os.environ.get('ANONY_MOUSE_MAX_OUTPUT_TOKENS'),240,64,500)
-    request=Request('https://api.openai.com/v1/responses',data=json.dumps({'model':model,'instructions':instructions,'input':messages,'max_output_tokens':max_output}).encode(),headers={'Authorization':'Bearer '+api_key,'Content-Type':'application/json'})
-    try:
-        with opener(request,timeout=35) as response:result=json.loads(response.read())
-    except HTTPError as error:
-        try:provider=json.loads(error.read()).get('error',{})
-        except (ValueError,AttributeError):provider={}
-        if provider.get('code')=='credit_balance_exhausted':raise CompanionError(503,'Companion provider credit is unavailable') from error
-        raise CompanionError(502,'Model provider rejected the request') from error
-    except (URLError,TimeoutError,ValueError) as error:
-        raise CompanionError(503,'Companion intelligence is temporarily unavailable') from error
-    parts=[]
-    for item in result.get('output',[]):
-        if item.get('type')=='message':
-            parts.extend(part.get('text','') for part in item.get('content',[]) if part.get('type')=='output_text')
-    text=''.join(parts).strip()[:4000]
+    result=_provider({'model':model,'instructions':instructions,'input':messages,'max_output_tokens':max_output},opener)
+    text=_result_text(result)[:4000]
     if not text:raise CompanionError(502,'Model provider returned no reply')
     usage=result.get('usage') if isinstance(result.get('usage'),dict) else {}
     return {'text':text,'model':model,'usage':{

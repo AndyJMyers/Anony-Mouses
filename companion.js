@@ -1,10 +1,15 @@
 'use strict';
 
 const $=id=>document.getElementById(id);
-const shells={
-  velvet:{name:'Velvet',traits:'Warm · poised',avatar:{fur:'cream',hair:'waves',hairColour:'silver',outfit:'dress',colour:'red',trim:'gold',sparkles:'stars',accessory:'pearls',face:'soft',facialHair:'none'}},
-  cipher:{name:'Cipher',traits:'Witty · direct',avatar:{fur:'charcoal',hair:'crop',hairColour:'pink',outfit:'leather',colour:'navy',trim:'gold',sparkles:'none',accessory:'glasses',face:'rugged',facialHair:'none'}},
-  moss:{name:'Moss',traits:'Patient · tender',avatar:{fur:'cocoa',hair:'long',hairColour:'auburn',outfit:'knit',colour:'green',trim:'gold',sparkles:'stars',accessory:'none',face:'soft',facialHair:'none'}}
+const avatarPresets={
+  girlfriend:[
+    {fur:'cream',hair:'waves',hairColour:'silver',outfit:'dress',colour:'red',trim:'gold',sparkles:'stars',accessory:'pearls',face:'soft',facialHair:'none'},
+    {fur:'charcoal',hair:'crop',hairColour:'pink',outfit:'leather',colour:'navy',trim:'gold',sparkles:'none',accessory:'glasses',face:'soft',facialHair:'none'},
+    {fur:'cocoa',hair:'long',hairColour:'auburn',outfit:'knit',colour:'green',trim:'gold',sparkles:'stars',accessory:'none',face:'soft',facialHair:'none'}],
+  boyfriend:[
+    {fur:'charcoal',hair:'crop',hairColour:'dark',outfit:'leather',colour:'navy',trim:'gold',sparkles:'none',accessory:'glasses',face:'rugged',facialHair:'stubble'},
+    {fur:'cocoa',hair:'waves',hairColour:'auburn',outfit:'jacket',colour:'green',trim:'gold',sparkles:'none',accessory:'none',face:'rugged',facialHair:'beard'},
+    {fur:'cream',hair:'long',hairColour:'silver',outfit:'knit',colour:'red',trim:'gold',sparkles:'stars',accessory:'none',face:'soft',facialHair:'none'}]
 };
 const pictureScenes={
   rain:{src:'assets/scene-arrival-rain.webp',label:'RAINY ARRIVAL'},
@@ -19,7 +24,8 @@ let transcript=[];
 
 function memoryKey(){
   const who=(profile&&profile.patron||'guest').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);
-  return `anony-memory-v1:${selected}:${who}`;
+  const partner=(profile&&profile.name||'companion').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);
+  return `anony-memory-v2:${profile&&profile.role||'companion'}:${partner}:${who}`;
 }
 function readRelationship(){
   if(!profile.memory)return {memories:[],meetings:1,lastSeen:''};
@@ -33,19 +39,8 @@ function saveRelationship(){
   localStorage.setItem(memoryKey(),JSON.stringify({memories:memories.slice(-12),meetings:conversationSession.meetings,lastSeen:new Date().toISOString()}));
 }
 
-for(const [key,shell] of Object.entries(shells)){
-  const target=$('shell'+key[0].toUpperCase()+key.slice(1));
-  target.innerHTML=AnonyMouse.svg(shell.avatar,'real',key==='velvet'?'coquettish':'portrait');
-}
-
-document.querySelectorAll('.shell').forEach(button=>button.addEventListener('click',()=>{
-  selected=button.dataset.shell;
-  document.querySelectorAll('.shell').forEach(item=>{
-    const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-checked',String(active));
-  });
-  $('companionName').value=shells[selected].name;
-  $('startName').textContent=shells[selected].name;
-}));
+function shellFor(role){return role==='boyfriend'?'cipher':'velvet';}
+function avatarFor(index){return avatarPresets[profile.role][index%avatarPresets[profile.role].length];}
 
 function addBubble(author,text,kind){
   const article=document.createElement('article');article.className='bubble '+kind;
@@ -70,7 +65,7 @@ function inferScene(){
 function productionPrompt(){
   const phase=['arrival','unwinding','charged closeness','quiet afterglow'][phaseIndex()];
   const shared=conversationSession&&conversationSession.facts.atmosphere?`; shared-session atmosphere: ${conversationSession.facts.atmosphere}`:'';
-  return `A fictional adult bio-cyber mouse companion named ${profile.name}; ${shells[profile.shell].traits.toLowerCase()}; ${phase}; participant direction: ${pictureCue||'choose a fitting intimate evening moment'}${shared}; cinematic, fully clothed, non-explicit, no text; preserve the chosen companion and stated boundaries.`;
+  return `A fictional adult bio-cyber mouse ${profile.role} named ${profile.name}; ${profile.traits}; interests: ${profile.interests}; fictional ${profile.district} setting; ${phase}; participant direction: ${pictureCue||'choose a fitting intimate evening moment'}${shared}; cinematic, fully clothed, non-explicit, no text; preserve the chosen companion and stated boundaries.`;
 }
 function addPicture(reason){
   if(!profile.pictures)return;
@@ -110,23 +105,41 @@ function renderMemories(){
   memories.forEach((text,index)=>{const row=document.createElement('div');row.className='memory-item';const copy=document.createElement('p');copy.textContent=text;const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{memories.splice(index,1);renderMemories();});row.append(copy,remove);$('memoryList').append(row);});
 }
 
-$('quickStartForm').addEventListener('submit',event=>{
-  event.preventDefault();const data=new FormData(event.currentTarget);
-  profile={name:data.get('name').trim()||shells[selected].name,patron:data.get('patron').trim(),tone:data.get('tone'),limits:data.get('limits').trim(),memory:data.get('memory')==='on',pictures:data.get('pictures')==='on',shell:selected};
-  if(!$('consentCheck').checked)return;
-  conversationSession=AnonyConversation.create(profile);
-  const relationship=readRelationship();memories=relationship.memories;
-  conversationSession.meetings=relationship.meetings;conversationSession.lastSeen=relationship.lastSeen;
-  saveRelationship();renderMemories();
-  $('setupScreen').hidden=true;$('chatPanel').hidden=false;
-  $('liveName').textContent=profile.name;$('liveTraits').textContent=shells[selected].traits;$('conversationTitle').textContent=profile.name;
-  $('livePortrait').innerHTML=AnonyMouse.svg(shells[selected].avatar,'real',selected==='velvet'?'coquettish':'portrait');
-  const openings={velvet:`Hi, ${profile.patron}. Come in. I kept the good chair for you. You don’t have to be interesting yet—just tell me what followed you home.`,cipher:`There you are, ${profile.patron}. Come in and shut the day outside. What is still taking up space in your head?`,moss:`Hi, ${profile.patron}. Sit with me for a moment. No performance required. What part of the day is still clinging to you?`};
+function renderRoster(){
+  $('stretchList').replaceChildren();
+  profile.roster.forEach((person,index)=>{
+    const card=document.createElement('div');card.className='stretch-card'+(index===profile.activeIndex?' active':'');
+    const name=document.createElement('b');name.textContent=`${person.name} · ${index===0?'MAIN':'STRETCH '+index}`;
+    const traits=document.createElement('span');traits.textContent=person.traits;
+    const button=document.createElement('button');button.type='button';button.textContent=index===profile.activeIndex?'Current':'Open channel';button.disabled=index===profile.activeIndex;
+    button.addEventListener('click',()=>activatePartner(index));card.append(name,traits,button);$('stretchList').append(card);
+  });
+}
+
+function activatePartner(index,initial=false){
+  if(!initial&&conversationSession)saveRelationship();
+  const person=profile.roster[index];profile.activeIndex=index;profile.name=person.name;profile.traits=person.traits;profile.interests=person.interests;profile.opening=person.opening;
+  selected=profile.shell=shellFor(profile.role);conversationSession=AnonyConversation.create(profile);
+  conversationSession.facts.district=profile.district;conversationSession.facts.aboutPatron=profile.aboutYou.slice(0,100);
+  const relationship=readRelationship();memories=relationship.memories;conversationSession.meetings=relationship.meetings;conversationSession.lastSeen=relationship.lastSeen;saveRelationship();renderMemories();
+  $('setupScreen').hidden=true;$('chatPanel').hidden=false;$('messages').replaceChildren();
+  $('liveRole').textContent=`${profile.role.toUpperCase()} / ${index===0?'MAIN':'STRETCH '+index}`;
+  $('liveName').textContent=profile.name;$('liveTraits').textContent=profile.traits;$('conversationTitle').textContent=profile.name;
+  $('livePortrait').innerHTML=AnonyMouse.svg(avatarFor(index),'real',profile.role==='girlfriend'?'coquettish':'portrait');
   const remembered=memories[0]?` I remember ${memories[0].replace(/^You /i,'you ')}.`:'';
-  const returning=relationship.meetings>1?`Welcome back.${remembered} `:'';
-  const opening=returning+openings[profile.shell];
-  transcript=[{role:'assistant',content:opening}];addBubble(profile.name,opening,'mouse');
-  $('messageInput').focus();
+  const returning=relationship.meetings>1?`Welcome back.${remembered} `:'';const opening=returning+profile.opening;
+  transcript=[{role:'assistant',content:opening}];addBubble(profile.name,opening,'mouse');renderRoster();
+  if($('settingsDialog').open)$('settingsDialog').close();$('messageInput').focus();
+}
+
+$('quickStartForm').addEventListener('submit',async event=>{
+  event.preventDefault();const data=new FormData(event.currentTarget);
+  if(!$('consentCheck').checked)return;
+  const button=event.currentTarget.querySelector('.start-button'),original=button.textContent;button.disabled=true;button.textContent='MAKING THE CONNECTION…';$('setupError').hidden=true;
+  const aboutYou=data.get('aboutYou').trim(),aboutPartner=data.get('aboutPartner').trim();const created=await AnonyAI.create({aboutYou,aboutPartner});
+  if(!created||created.error){$('setupError').textContent=(created&&created.error)||'Companion creation is unavailable';$('setupError').hidden=false;button.disabled=false;button.textContent=original;return;}
+  profile={patron:created.patronName,role:created.role,district:created.district,aboutYou,aboutPartner,roster:[created.main,...created.stretches],activeIndex:0,tone:'warm',limits:'',memory:true,pictures:true,shell:shellFor(created.role)};
+  activatePartner(0,true);
 });
 
 $('composer').addEventListener('submit',event=>{

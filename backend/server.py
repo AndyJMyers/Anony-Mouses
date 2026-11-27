@@ -43,7 +43,7 @@ class App:
             image_upload=method=='POST' and re.fullmatch(r'/api/conversations/([a-f0-9]{32})/images',path)
             cookies=SimpleCookie();cookies.load(env.get('HTTP_COOKIE',''))
             token=cookies['am_session'].value if 'am_session' in cookies else ''
-            public=path in ['/api/register','/api/login','/api/recover','/api/health','/api/districts','/api/companion/respond']
+            public=path in ['/api/register','/api/login','/api/recover','/api/health','/api/districts','/api/companion/respond','/api/companion/create']
             uid=None if public else self.service.authenticate(token,env.get('HTTP_X_CSRF_TOKEN'),method!='GET')
             data={};raw=None
             if image_upload:
@@ -75,6 +75,14 @@ class App:
                 self.throttle(peer,'companion',60)
                 from .companion import respond
                 try:result=respond(data)
+                except Exception as error:
+                    from .companion import CompanionError
+                    if isinstance(error,CompanionError):raise Problem(error.status,error.message)
+                    raise
+            elif path=='/api/companion/create' and method=='POST':
+                self.throttle(peer,'companion-create',20)
+                from .companion import create_profile
+                try:result=create_profile(data)
                 except Exception as error:
                     from .companion import CompanionError
                     if isinstance(error,CompanionError):raise Problem(error.status,error.message)

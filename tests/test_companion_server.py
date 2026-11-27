@@ -22,6 +22,11 @@ class CompanionServerTests(unittest.TestCase):
         status,body=call(app,'/api/companion/respond','POST',{'protocol':'anony-companion-v1'},'http://127.0.0.1:8080')
         self.assertEqual((status,body['text']),(200,'hello'));self.assertEqual(seen[0]['protocol'],'anony-companion-v1')
 
+    def test_creation_route_uses_creator(self):
+        seen=[];app=CompanionApp(creator=lambda data:seen.append(data) or {'role':'girlfriend','main':{'name':'Rae'}})
+        status,body=call(app,'/api/companion/create','POST',{'aboutYou':'hello'},'http://127.0.0.1:8080')
+        self.assertEqual((status,body['role']),(200,'girlfriend'));self.assertEqual(seen[0]['aboutYou'],'hello')
+
     def test_cross_origin_and_oversized_requests_are_rejected(self):
         app=CompanionApp(responder=lambda _:{'text':'no'})
         self.assertEqual(call(app,'/api/companion/respond','POST',{},'https://attacker.example')[0],403)

@@ -2,11 +2,13 @@
 
 ## Outcome
 
-Anony-Mouses is a coherent local model-backed companion prototype and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
+Anony-Mouses is a coherent local model-backed virtual-girlfriend/boyfriend prototype and a repeatable evaluation package. It is not yet a paid or public companion service. This checkpoint deliberately separates demonstrated software from external acceptance and production controls.
 
 ## Demonstrated
 
-- Chat-first adult fictional companion interface with three voices, boundaries, pictures and a visible 100-message browser meter.
+- Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
+- One generated main relationship plus two generated same-role stretch possibilities, sharing a visible 100-message browser meter.
+- Validated real outward postcode districts used as fictional atmosphere, without physical-distance or availability claims.
 - Real provider-neutral server gateway; no silent finite-state-machine fallback.
 - Standalone loopback server requiring only a private API key, not the legacy dating database.
 - Twenty-message/12,000-character context bound, 240-token default output cap and 4,000-character response cap.
@@ -19,7 +21,7 @@ Anony-Mouses is a coherent local model-backed companion prototype and a repeatab
 
 ## Verified
 
-- All 61 repository tests pass on Windows, including gateway, standalone server, HTTP, encrypted backup/restore, cost estimator and evaluation-pack tests.
+- All 64 repository tests pass on Windows, including natural-language profile creation, gateway, standalone server, HTTP, encrypted backup/restore, cost estimator and evaluation-pack tests.
 - The evaluation pack validates without making provider calls.
 - A live provider check on 27 November returned `credit_balance_exhausted`; live dialogue scoring therefore remains unrun.
 

@@ -19,7 +19,7 @@ def estimate(model='gpt-6.2-sol',messages=100,user_tokens=45,assistant_tokens=90
     return {'model':model,'patron_messages':messages,'input_tokens':input_tokens,'output_tokens':output_tokens,
         'input_cost_usd':round(input_cost,4),'output_cost_usd':round(output_cost,4),'model_cost_usd':round(input_cost+output_cost,4),
         'assumptions':{'user_tokens':user_tokens,'assistant_tokens':assistant_tokens,'instructions_tokens':instructions_tokens,'context_messages':context_messages,'opener_tokens':opener_tokens},
-        'excluded':'Reasoning-token variation, retries, moderation, images, hosting, payments, tax, support and currency conversion.'}
+        'excluded':'One-off three-profile creation, reasoning-token variation, retries, moderation, images, hosting, payments, tax, support and currency conversion.'}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
