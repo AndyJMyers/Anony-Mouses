@@ -1,18 +1,18 @@
 # Anony-Mouses — hard-pivot priorities
 
-**Pivot recorded 20 November 2026; price simplified 27 November 2026.** Current product: an adults-only synthetic mouse companion. Proposed offer: £10 for one calendar month, all included, no per-message charges or paid boosts, with explicit renewal.
+**Pivot recorded 20 November 2026; price revised 27 November 2026.** Current product: an adults-only synthetic mouse companion. Proposed offer: £25 for one calendar month with 1,000 included patron messages, no mid-conversation top-ups or paid boosts, and explicit renewal.
 
 ## MVP definition
 
-One adult patron describes themselves and the girlfriend or boyfriend they want. The service creates one main synthetic partner and two stretch possibilities set in a broad fictional postcode district. One £10 calendar month includes ordinary conversation across all three plus existing picture beats, subject to transparent fair-use and safety controls rather than a consumer message quota. The patron can set boundaries, review proposed memories and erase the conversation/account. Every companion discloses that it is artificial.
+One adult patron describes themselves and the girlfriend or boyfriend they want. The service creates one main synthetic partner and two stretch possibilities set in a broad fictional postcode district. One £25 calendar month includes 1,000 patron messages shared across all three plus existing picture beats. The patron can set boundaries, review proposed memories and erase the conversation/account. Every companion discloses that it is artificial.
 
 ## 1. Commercial feasibility — release blockers
 
 - [ ] Obtain written model-provider acceptance of the exact adults-only erotic companion scope and permitted dialogue boundary.
 - [ ] Confirm whether model outputs may include adult sexual dialogue, what moderation is mandatory, and what provider data is retained or used for training.
 - [ ] Benchmark real monthly usage with bounded context/summaries; model p50/p95 cost per active patron and heavy-use tail.
-- [ ] Obtain written payment-provider classification and a complete quote for £10 manual monthly purchases, including fixed fees, registration, reserves, refunds and chargebacks.
-- [x] Set the consumer offer at £10 per calendar month with ordinary use included and no extra charges.
+- [ ] Obtain written payment-provider classification and a complete quote for £25 manual monthly purchases, including fixed fees, registration, reserves, refunds and chargebacks.
+- [x] Set the consumer offer at £25 per calendar month with 1,000 included patron messages and no top-ups.
 - [ ] Obtain age-assurance scope, effectiveness, deletion and fallback terms for an adult chatbot service.
 - [ ] Complete current UK regulatory analysis for one-to-one text, any future generated images/audio, and announced chatbot-rule changes.
 
@@ -21,7 +21,7 @@ One adult patron describes themselves and the girlfriend or boyfriend they want.
 - [ ] Extract reusable identity, sessions, encryption, PostgreSQL, migrations, payment-event and backup code from the legacy dating service.
 - [ ] Add patron brief, three-part companion roster, configuration, consent-version, session-day, shared quota, message, summary, memory-proposal and safety-event models.
 - [x] Implement a provider-neutral development model gateway; keep provider credentials and raw diagnostic payloads out of the repository. Production authentication and entitlement remain open.
-- [ ] Implement transparent fair-use throttles for automation and service degradation without an ordinary conversation quota or paid override.
+- [ ] Enforce the shared 1,000-patron-message allowance transactionally; do not count failed requests, internal retries or companion replies.
 - [ ] Bound response length and context; summarise without silently converting sensitive details into permanent memory.
 - [x] Add prototype memory review, per-item deletion, no-memory conversations and complete local erasure. Production account-bound correction/deletion remains open.
 - [ ] Add account-bound age result and gate every companion/message/media route.
@@ -53,10 +53,10 @@ One adult patron describes themselves and the girlfriend or boyfriend they want.
 
 - [ ] Recruit invited adults; do not advertise a live erotic AI until provider and payment scope are accepted.
 - [ ] Run an unpaid internal scripted/model sandbox before real charges.
-- [ ] Pilot the £10 month with explicit renewal, no extra charges and working support/refunds.
+- [ ] Pilot the £25 month with 1,000 included messages, explicit renewal, no top-ups and working support/refunds.
 - [ ] Measure paid-day completion, messages/day, model cost, return purchase, memory use/deletion, complaints and safety interventions.
 - [ ] Interview patrons about what felt seductive, repetitive, manipulative, private and worth paying for.
-- [ ] Review the flat £10 price only from measured cost, satisfaction and voluntary renewal—not mid-conversation upsells.
+- [ ] Review the £25/1,000-message offer only from measured cost, satisfaction and voluntary renewal—not mid-conversation upsells.
 - [ ] Recruit the first 25 patrons directly and record where each heard the proposition; no marketplace seeding is required.
 - [ ] Test three reveal-led messages: “Never be lonely again,” “Your perfect girl/boyfriend,” and “Beauty and the beast, made personal.”
 - [ ] Do not buy broad acquisition until setup completion, first-night value and voluntary repurchase clear agreed thresholds.
@@ -69,7 +69,7 @@ Voice, video, generated explicit imagery, autonomous outbound messages, more tha
 
 - [x] New bio-cyber proposition and visual system.
 - [x] Companion calibration for shell, name, temperament and boundaries.
-- [x] Chatbot-shaped model conversation with no consumer message counter and no scripted reply fallback.
+- [x] Chatbot-shaped conversation with a visible shared 1,000-message alpha counter; failed replies are refunded.
 - [x] Cinematic non-explicit picture beats.
 - [x] Visible memory proposals, memory drawer, erasure and no-memory mode.
 - [x] Artificial/non-conscious disclosure and non-therapy limitation.

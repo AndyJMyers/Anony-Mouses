@@ -24,7 +24,7 @@ Do not advertise “an AI chatbot.” Demonstrate the transformation:
 2. A vivid note about the person they want.
 3. The reveal of the main companion and two surprising alternatives.
 4. One exchange that calls back to a detail and feels personal rather than canned.
-5. The simple offer: £10, one calendar month, everything ordinary included, no extra charges.
+5. The simple offer: £25, one calendar month, 1,000 messages included, no top-ups or surprise charges.
 
 The two-note reveal is the repeatable creative format for the landing page, short video, founder demonstrations and referral previews.
 

@@ -1,10 +1,10 @@
 # Membership offer — revised 27 November 2026
 
-This decision supersedes the £50 standard/£20 website/£10 invitation structure and the later £1 day-pass concept. The live companion service is not open; public pages demonstrate the proposed offer and take no payments.
+This decision supersedes the £10 all-inclusive companion month, the earlier £50/£20/invitation structure and the £1 day-pass concept. The live companion service is not open; public pages demonstrate the proposed offer and take no payments.
 
 ## Price and purchase
 
-- **Standard: £10 for one calendar month.** Paid upfront, all core companion features and ordinary conversation included, with no per-message charge, paid boost, premium turn or surprise supplement.
+- **Standard: £25 for one calendar month with 1,000 patron messages.** Paid upfront. The allowance is shared across the main companion and two stretches. Existing picture beats are included; there are no top-ups, paid boosts, premium turns or surprise supplements.
 - No free trial is promised. Each further month requires an explicit purchase in the current plan; there is no automatic charge.
 - Sell access to an artificial companion experience, not a guaranteed emotional, therapeutic or sexual outcome. Necessary access and age-check costs belong in the displayed total.
 - One calendar month starts at the agreed start time, not the first of a named month. Month-end dates clip to the next month's last valid day. The chosen start and exact expiry must appear before payment and in the receipt, with a clear timezone. The development ledger uses UTC timestamps; production should display them consistently for the patron.
@@ -19,11 +19,13 @@ Age/access eligibility should be settled before charging. Preserve the selected 
 
 The public demo shows an optional 0–7-day selector and illustrative start/expiry dates. The local ledger supports actual scheduled test entitlement through the operator fixture; creating an unpaid test account does not itself book a paid start.
 
-## All included, ordinary messaging without a quota
+## Included message allowance
 
-Public wording: **All core features included. No per-message fees or ordinary conversation quota. Fair use applies.**
+Public wording: **£25 for one calendar month. 1,000 messages included. No top-ups or surprise charges.**
 
-Fair use addresses spam, automation, mass solicitation, harassment, evasion and traffic that degrades service. Apply proportionate temporary throttling, investigation or account restrictions with reasons and review where appropriate. No routine reading of private conversations is introduced by fair-use enforcement. Do not silently sell “unlimited” and then impose an ordinary monthly conversation allowance or charge for extra messages.
+Only messages successfully submitted by the patron count. Companion replies, failed provider calls, internal retries, moderation failures and picture beats do not count. The remaining total must be visible and shared across all three companions. Production enforcement must be transactional so concurrent tabs cannot overspend it.
+
+At zero, sending pauses until a later month that the patron explicitly purchases. Do not sell top-ups, introduce a second currency or place a purchase prompt inside an emotionally or erotically charged exchange. Account and cancellation controls remain available after message exhaustion.
 
 Safety and technical limits remain: accepted conversation requests, rate limits, maximum message/file size, permitted image formats, storage safeguards, 14-day ordinary-message expiry and 100 keepsakes. The local prototype currently has a 300-text-send/hour HTTP throttle, 2,000-character text limit, 60-image-attempt/hour throttle and bounded image storage. Production limits and fair-use terms must be shown clearly before purchase; these development settings are not a verified production capacity promise. The non-explicit conduct policy continues to apply.
 
@@ -37,13 +39,13 @@ A little fizz in your cocktail. Choose your company, check that the ingredients 
 
 ## Consumer terms before live checkout
 
-Present £10 as the actual monthly price, not a discount from an invented or uncharged reference price. Any future promotion needs genuine eligibility, duration and saving terms. Source: [ASA introductory-price guidance](https://www.asa.org.uk/advice-online/promotional-savings-claims.html).
+Present £25 as the actual monthly price, not a discount from an invented or uncharged reference price. Any future promotion needs genuine eligibility, duration and saving terms. Source: [ASA introductory-price guidance](https://www.asa.org.uk/advice-online/promotional-savings-claims.html).
 
 A seven-day deferred start does not remove statutory cancellation rights or reset the ordinary service-contract cancellation clock from purchase to activation. For a qualifying distance service contract, disclose the applicable cancellation/refund rights and obtain the required express request before starting within the cooling-off period. Merely beginning a month does not automatically extinguish all cancellation rights. Implement appropriate cancellation and any permitted proportionate charge calculation before taking money; neither exists in the development payment ledger. Sources: [Consumer Contracts Regulations, Part 3](https://www.legislation.gov.uk/uksi/2013/3134/part/3), [government guidance](https://assets.publishing.service.gov.uk/media/5a817b92ed915d74e33fe73a/bis-13-1368-consumer-contracts-information-cancellation-and-additional-payments-regulations-guidance.pdf). Confirm final legal classification/terms at launch; do not substitute draft future auto-renewal rules for this manually purchased month.
 
 ## Legacy invitation codes — development implementation only
 
-`KEELE_SU_10` remains in the legacy dating ledger as a test fixture, not a live discount or an authorised Keele Students’ Union promotion. The new public price is already £10, so this code must not be advertised or connected to companion checkout.
+`KEELE_SU_10` remains in the legacy dating ledger as a test fixture, not a live discount or an authorised Keele Students’ Union promotion. It must not be advertised or connected to companion checkout.
 
 The public preview calculates illustrative prices only. The authenticated local `/api/quote` endpoint checks the price, expiry and previous use. The trusted development payment ledger records the normalised code, checks the exact amount, serialises writes and enforces a unique account/code redemption. A duplicate payment event remains idempotent after expiry. Purchase deadline and activation are separate: an eligible purchase may start up to seven days later. Codes never grant access by themselves.
 

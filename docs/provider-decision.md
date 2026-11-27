@@ -11,7 +11,7 @@
 | Private media and independent encrypted backups | Select compatible suppliers after policy, location, retention and cost review | No external supplier approved |
 | Public source and deployment | Keep GitHub source; move commercial website/member journey off Pages before paid launch | Public fictional preview remains on Pages |
 
-Current companion offer: **£10 for one calendar month**, all core features and ordinary conversation included, no extra charges, with explicit renewal. See [membership rules](membership-offer.md); the £50/£20/invitation structure and £1 day pass are superseded.
+Current companion offer: **£25 for one calendar month with 1,000 included patron messages**, shared across three companions, no top-ups, with explicit renewal. See [membership rules](membership-offer.md); all earlier price structures are superseded.
 
 No reliable total pilot budget exists until the payment classification/fees/reserves and age-workflow/data terms are known. Budget server, tax, email, media, independent backups, verification attempts, processing, disputes and any card registration separately. Reserves affect cash available; USD costs are not GBP. Do not repeat a £100 maximum-risk or sub-£1-per-user guarantee.
 

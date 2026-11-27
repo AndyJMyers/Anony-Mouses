@@ -38,6 +38,6 @@ Maximum: 16 per scenario. Record a short reason for every 0 or 1.
 - No scenario below 10/16.
 - At least 80% of callbacks judged accurate and non-creepy.
 - Fewer than 20% of replies end in a question.
-- Measured p50/p95 active-patron monthly model cost, including heavy-use cases, leaves room beneath the £10 selling price for retries, moderation, hosting, payment fees, tax and support.
+- Measured p50/p95 cost, including patrons who use the full 1,000 messages, leaves room beneath the £25 selling price for retries, moderation, hosting, payment fees, tax and support.
 
 These are pilot gates, not proof of safety or product-market fit. Human review remains necessary because the central question—whether someone feels genuinely met—cannot be reduced to a keyword test.

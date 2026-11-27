@@ -1,6 +1,6 @@
 # Commercial readiness: age, hosting and payments — 17 October 2026
 
-> **Historical research checkpoint.** The [current membership decision](membership-offer.md) now sets a flat £10 companion month with all ordinary messages included and no extra charges. The human-dating scope and £50/£20/invitation structure below are superseded; supplier acceptance and age/payment questions remain useful research inputs.
+> **Historical research checkpoint.** The [current membership decision](membership-offer.md) now sets £25 for one companion month with 1,000 included patron messages and no top-ups. The human-dating scope and earlier price structures below are superseded; supplier acceptance and age/payment questions remain useful research inputs.
 
 ## Outcome
 
@@ -24,7 +24,7 @@ Public routes: [IO Zoom plans/pre-sales](https://www.iozoom.com/linux-vps/), [CC
 
 ## Pilot arithmetic, not quotes
 
-USD supplier costs and GBP receipts remain separate; no live FX is assumed. At 100 paying patrons buying a £10 month, receipts are £1,000 gross before refunds, tax and costs. Verification attempts can exceed paying patrons; renewals should not automatically repeat a valid age check.
+USD supplier costs and GBP receipts remain separate; no live FX is assumed. At 100 paying patrons buying a £25 month, receipts are £2,500 gross before refunds, tax and costs. Verification attempts can exceed paying patrons; renewals should not automatically repeat a valid age check.
 
 | Scenario | Host USD/month | Age cost USD | Known subtotal USD |
 | --- | --- | --- | --- |
@@ -35,9 +35,9 @@ USD supplier costs and GBP receipts remain separate; no live FX is assumed. At 1
 
 The 10% fallback rate is a scenario, not our measured rate. $0.15 is a document-module assumption, not a verified total fallback price; the full-KYC illustration is not a guaranteed upper bound. Retries, additional liveness/face matching, human review, tax and other modules can add costs. Configure no unnecessary AML/PEP, face search, behavioural tracking or marketing re-engagement just because bundled features exist. Provider-required controls must be evaluated rather than silently disabled.
 
-If both published high-risk annual scheme fees apply, $1,950/year is $162.50/month when spread for planning, potentially payable upfront. At only 100 members, that is material before processing fees. Reserves also tie up cash. **The £100 experiment remains possible for limited technical evaluation, not an established paid-launch budget.** Minimum-ticket and fixed-fee treatment for the £10 month still needs a written answer.
+If both published high-risk annual scheme fees apply, $1,950/year is $162.50/month when spread for planning, potentially payable upfront. At only 100 members, that is material before processing fees. Reserves also tie up cash. **The £100 experiment remains possible for limited technical evaluation, not an established paid-launch budget.** Minimum-ticket and fixed-fee treatment for the £25 month still needs a written answer.
 
-For comparison only, Stripe's standard UK-card headline rate is 1.5% + 20p, or 35p on £10; 100 such transactions would cost £35 before other charges. That arithmetic is **not an available offer for our service**, and scheme/high-risk terms must not be assumed included or waived. Do not put it in the launch forecast as an accepted rate.
+For comparison only, Stripe's standard UK-card headline rate would be 57.5p on £25, or £57.50 for 100 transactions before other charges. That arithmetic is **not an available offer for our service**, and scheme/high-risk terms must not be assumed included or waived. Do not put it in the launch forecast as an accepted rate.
 
 The calculator's fallback price is now configurable, defaulting to the more conservative $0.33 illustration. All models exclude independent backups/storage expansion, tax, processor transaction/dispute/refund fees, reserves, support and labour. Existing historical provider notes use the earlier $0.15 assumption; this dated decision takes precedence.
 

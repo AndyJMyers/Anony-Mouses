@@ -9,7 +9,7 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 ## Demonstrated
 
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
-- One generated main relationship plus two generated same-role stretch possibilities, presented under one all-in monthly membership without a consumer message meter.
+- One generated main relationship plus two generated same-role stretch possibilities, sharing a visible 1,000-message alpha meter.
 - Validated real outward postcode districts used as fictional atmosphere, without physical-distance or availability claims.
 - Real provider-neutral server gateway; no silent finite-state-machine fallback.
 - Standalone loopback server requiring only a private API key, not the legacy dating database.
@@ -19,7 +19,7 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 - Versioned dialogue policy covering intimacy quality, honesty, boundaries, dependency and prohibited content.
 - Twelve machine-readable evaluation scenarios with 34 patron turns and an explicit human scoring gate.
 - Token usage returned by the development gateway and a deterministic cost estimator.
-- Baseline planning scenario: 100 messages, 45 user tokens, 90 reply tokens, 900 instruction tokens and 20-message rolling context estimates **$0.5272 on Sol** and **$2.1090 on Astra**, excluding reasoning variation and all non-model costs.
+- Full-allowance planning scenario: 1,000 messages, 45 user tokens, 90 reply tokens, 900 instruction tokens and 20-message rolling context estimates **$5.3873 on Sol** and **$21.5490 on Astra**, excluding profile creation, reasoning variation and all non-model costs.
 
 ## Verified
 
@@ -30,11 +30,11 @@ The pivot also resolves the old marketplace cold start. A patron no longer waits
 ## Not demonstrated
 
 - Written model-provider acceptance of the intended adult companion scope.
-- A completed 34-turn live alpha evaluation or measured 100-message cost distribution.
-- Server-side age assurance, authentication, one-month entitlement or transparent production fair-use controls.
+- A completed 34-turn live alpha evaluation or measured 1,000-message monthly cost distribution.
+- Server-side age assurance, authentication, one-month entitlement or transactional production enforcement of the shared 1,000-message allowance.
 - Production encrypted memory/transcript storage, retention, export or deletion.
 - Independent input/output moderation, safety-event handling or operator incident queue.
-- Payment-provider acceptance, checkout, refunds, chargebacks or measured viability of the flat £10 monthly offer.
+- Payment-provider acceptance, checkout, refunds, chargebacks or measured viability of the £25/1,000-message monthly offer.
 - Production hosting, TLS, durable rate limits, monitoring, backups and restore evidence for the pivoted service.
 
 ## Next acceptance gate

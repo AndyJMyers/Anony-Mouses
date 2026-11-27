@@ -1,10 +1,10 @@
-"""Estimate model-token cost for one companion day; not a provider quote."""
+"""Estimate model-token cost for one companion month; not a provider quote."""
 import argparse, json
 
 # Standard short-context rates checked 27 November 2026, USD per million tokens.
 RATES={'gpt-6.2-astra':(8.0,40.0),'gpt-6.2-sol':(2.0,10.0),'gpt-6.1-terra':(1.0,5.0),'gpt-6-luna':(0.10,0.50)}
 
-def estimate(model='gpt-6.2-sol',messages=100,user_tokens=45,assistant_tokens=90,instructions_tokens=900,context_messages=20,opener_tokens=60):
+def estimate(model='gpt-6.2-sol',messages=1000,user_tokens=45,assistant_tokens=90,instructions_tokens=900,context_messages=20,opener_tokens=60):
     values=(messages,user_tokens,assistant_tokens,instructions_tokens,context_messages,opener_tokens)
     if model not in RATES:raise ValueError('Unknown model price')
     if any(type(value) is not int or value<0 for value in values) or not 1<=context_messages<=40:raise ValueError('Use nonnegative integer assumptions and 1-40 context messages')
@@ -23,7 +23,7 @@ def estimate(model='gpt-6.2-sol',messages=100,user_tokens=45,assistant_tokens=90
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model',choices=RATES,default='gpt-6.2-sol');parser.add_argument('--messages',type=int,default=100)
+    parser.add_argument('--model',choices=RATES,default='gpt-6.2-sol');parser.add_argument('--messages',type=int,default=1000)
     parser.add_argument('--user-tokens',type=int,default=45);parser.add_argument('--assistant-tokens',type=int,default=90)
     parser.add_argument('--instructions-tokens',type=int,default=900);parser.add_argument('--context-messages',type=int,default=20)
     args=parser.parse_args()

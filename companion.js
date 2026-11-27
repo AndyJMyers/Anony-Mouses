@@ -1,6 +1,7 @@
 'use strict';
 
 const $=id=>document.getElementById(id);
+const MONTHLY_MESSAGES=1000;
 const avatarPresets={
   girlfriend:[
     {fur:'cream',hair:'waves',hairColour:'silver',outfit:'dress',colour:'red',trim:'gold',sparkles:'stars',accessory:'pearls',face:'soft',facialHair:'none'},
@@ -17,7 +18,7 @@ const pictureScenes={
   fire:{src:'assets/scene-afterglow-fire.webp',label:'FIRESIDE AFTERGLOW'}
 };
 
-let selected='velvet',profile=null,memories=[],pendingMemory='';
+let selected='velvet',remaining=MONTHLY_MESSAGES,profile=null,memories=[],pendingMemory='';
 let pictureCue='',pictureQueued=false;
 let conversationSession=null;
 let transcript=[];
@@ -52,6 +53,12 @@ function addTyping(){
   const article=document.createElement('article');article.className='bubble mouse typing';article.setAttribute('aria-label',profile.name+' is composing');article.textContent='•••';$('messages').append(article);$('messages').scrollTop=$('messages').scrollHeight;return article;
 }
 function sentCount(){return transcript.filter(item=>item.role==='user').length;}
+function syncQuota(){
+  $('quotaNumber').textContent=remaining;
+  const exhausted=remaining<1,input=$('messageInput'),button=$('composer').querySelector('button');
+  input.disabled=exhausted;button.disabled=exhausted;
+  if(exhausted)input.placeholder='Monthly message allowance used';
+}
 function phaseIndex(){const sent=sentCount();return sent<=1?0:sent<=4?1:sent<=7?2:3;}
 function updateArc(){document.querySelectorAll('#eveningArc span').forEach((item,index)=>item.classList.toggle('active',index===phaseIndex()));}
 function inferScene(){
@@ -139,18 +146,19 @@ $('quickStartForm').addEventListener('submit',async event=>{
   const aboutYou=data.get('aboutYou').trim(),aboutPartner=data.get('aboutPartner').trim();const created=await AnonyAI.create({aboutYou,aboutPartner});
   if(!created||created.error){$('setupError').textContent=(created&&created.error)||'Companion creation is unavailable';$('setupError').hidden=false;button.disabled=false;button.textContent=original;return;}
   profile={patron:created.patronName,role:created.role,district:created.district,aboutYou,aboutPartner,roster:[created.main,...created.stretches],activeIndex:0,tone:'warm',limits:'',memory:true,pictures:true,shell:shellFor(created.role)};
+  remaining=MONTHLY_MESSAGES;syncQuota();
   activatePartner(0,true);
 });
 
 $('composer').addEventListener('submit',event=>{
-  event.preventDefault();const input=$('messageInput'),text=input.value.trim();if(!text)return;
-  transcript.push({role:'user',content:text});addBubble('YOU',text,'user');input.value='';showMemoryProposal(possibleMemory(text));
+  event.preventDefault();const input=$('messageInput'),text=input.value.trim();if(!text||remaining<1)return;
+  transcript.push({role:'user',content:text});addBubble('YOU',text,'user');input.value='';remaining-=1;syncQuota();showMemoryProposal(possibleMemory(text));
   AnonyConversation.observe(conversationSession,text);
   const requestsPicture=/\b(picture|photo|image|portrait|show me|let me see|send me)\b/i.test(text);
   if(/no (more )?(pictures|photos|images)|words only/i.test(text))profile.pictures=false;
   if(requestsPicture){profile.pictures=true;pictureCue=text.slice(0,120);}
   const typing=addTyping(),delay=Math.min(950,420+text.length*7);
-  setTimeout(async()=>{try{const reply=await companionReply(text);typing.remove();transcript.push({role:'assistant',content:reply});addBubble(profile.name,reply,'mouse');if(profile.pictures&&(requestsPicture||[4,8,12].includes(sentCount())))addPicture(requestsPicture?'requested in conversation':'a moment that grew from the conversation');}catch(error){typing.remove();addBubble('CONNECTION',`${error.message}. I won’t substitute a canned answer.`,'system');}},delay);
+  setTimeout(async()=>{try{const reply=await companionReply(text);typing.remove();transcript.push({role:'assistant',content:reply});addBubble(profile.name,reply,'mouse');if(profile.pictures&&(requestsPicture||[4,8,12].includes(sentCount())))addPicture(requestsPicture?'requested in conversation':'a moment that grew from the conversation');if(remaining<1)addBubble('MONTHLY ALLOWANCE','Your 1,000 included messages are used. Nothing else will be charged; access resumes with a month you explicitly choose to purchase.','system');}catch(error){typing.remove();remaining+=1;syncQuota();addBubble('CONNECTION',`${error.message}. This failed message was returned to your allowance.`,'system');}},delay);
 });
 
 $('acceptMemory').addEventListener('click',()=>{if(pendingMemory&&!memories.includes(pendingMemory))memories.push(pendingMemory);saveRelationship();showMemoryProposal('');renderMemories();});
@@ -161,3 +169,4 @@ $('openSettings').addEventListener('click',()=>{$('settingsTone').value=profile.
 $('saveSettings').addEventListener('click',()=>{profile.tone=$('settingsTone').value;profile.limits=$('settingsLimits').value.trim();profile.memory=$('settingsMemory').checked;profile.pictures=$('settingsPictures').checked;$('settingsDialog').close();});
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
 renderMemories();
+syncQuota();

@@ -2,7 +2,7 @@
 
 **The relationship that admits it is artificial.**
 
-Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£10 for one calendar month, all included, with no per-message charges, paid boosts or surprise extras**. Renewal remains an explicit choice.
+Anony-Mouses is now an adults-only fictional world of virtual girlfriends and boyfriends. The patron writes a little about themselves and who they want; the service creates one main synthetic partner plus two stretch possibilities. Broad real-format postcode districts give the fantasy a local atmosphere without claiming that a body or address exists there. The emotional promise is **a warm hug with a happy after**. The proposed commercial offer is **£25 for one calendar month with 1,000 patron messages shared across the three companions**. Existing picture beats are included, there are no mid-conversation top-ups or paid boosts, and renewal remains an explicit choice.
 
 The strategic simplification is as important as the interface. This is no longer a dating marketplace that needs enough compatible humans in every postcode before it becomes useful. Customer number one can receive the complete experience immediately; customer number 1,000 does not depend on recruiting a matching supply of another 1,000 people. Acquisition still matters, but the cold-start problem is gone: there is one audience, one promise and one conversion journey.
 
@@ -35,7 +35,7 @@ Open `index.html` directly, or serve the repository root with a static HTTP serv
 
 For a real local model conversation, set `OPENAI_API_KEY`, run `python -m backend.companion_server`, then open `http://127.0.0.1:8080/companion.html`. The default is the more economical `gpt-6.2-sol`; override it with `ANONY_MOUSE_MODEL` and bound replies with `ANONY_MOUSE_MAX_OUTPUT_TOKENS` (64–500, default 240). This companion-only server needs no dating database or data-encryption key. Never put the provider key in HTML or client-side JavaScript.
 
-The gateway reports token usage for local evaluation. `scripts/companion_costs.py` estimates a 100-message model cost from explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` against configured alpha credentials. These are planning and evaluation tools, not billing guarantees.
+The gateway reports token usage for local evaluation. `scripts/companion_costs.py` now defaults to the full 1,000-message monthly allowance using explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` against configured alpha credentials. These are planning and evaluation tools, not billing guarantees.
 
 `companion.html` currently opts into `alpha-mock.js` with the `anony-alpha-mock` meta flag. This is deliberately labelled finite test material, not a substitute for the production model. Remove the flag only when the production billing/project is ready and the provider-backed evaluation gate has passed.
 
@@ -55,20 +55,22 @@ Intimacy is the product. The companion may become seductive and erotically charg
 
 | Offer | Proposed terms |
 | --- | --- |
-| One month | £10 paid once |
+| One month | £25 paid once |
 | Relationships | One main girlfriend/boyfriend plus two stretch possibilities |
-| Included | Ordinary conversation and existing picture beats; fair use applies |
-| Extra charges | None—no message packs, boosts or premium turns |
+| Included | 1,000 patron messages shared across the three relationships, plus existing picture beats |
+| Extra charges | None—no message packs, mid-conversation top-ups, boosts or premium turns |
 | Renewal | Explicit monthly purchase; no automatic charge in the current plan |
 | Trial | No separate free or metered trial is promised |
 
-Technical and anti-abuse limits must be proportionate and disclosed, never repackaged as paid conversation credits. Live pricing must include clear cancellation/refund information and must not use an invented higher reference price.
+The remaining message count must always be visible. Failed provider requests and internal retries do not consume it. When the allowance is used, conversation pauses without an erotic or emotional sales prompt; no surprise payment is taken. Live pricing must include clear cancellation/refund information and must not use an invented higher reference price.
 
 ## Growth shape
 
 The first 1,000 customers are now a direct-to-consumer launch problem, not a liquidity problem. Every patron can be served from day one with no public profile, reciprocal match, local gender balance, reply-rate problem or empty postcode. A practical sequence is founder-led demonstrations and invited trials, then short-form creative built around the two-note reveal, followed by referral and repeat-purchase experiments once the dialogue is genuinely worth returning for.
 
 The launch should sell the transformation—an ordinary evening becoming personal—not generic “AI chat.” Show the two notes, the resulting companion and a small piece of distinctive conversation. Measure activation, first-night completion, voluntary repurchase and recommendation before buying scale. See [docs/go-to-market.md](docs/go-to-market.md) for the focused first-1,000 plan.
+
+The dated [£25/1,000-message unit-economics sketch](docs/unit-economics-2026-11-27.md) models the full allowance, VAT and deliberately conservative placeholder operating costs. It is a planning checkpoint, not a provider quote or profit forecast.
 
 ## Production architecture
 

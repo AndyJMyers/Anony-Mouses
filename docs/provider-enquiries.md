@@ -6,7 +6,7 @@ Use confirmed operator/reply details in the actual message or official sales for
 
 Anony-Mouses (https://anonymouses.com/) is a proposed UK adults-only virtual-companion service with a sexual and intimate focus. It does not connect patrons to other humans. A patron supplies two natural-language notes and receives one main artificial girlfriend or boyfriend plus two alternative interpretations, all candidly presented as software. Broad postcode districts are fictional atmosphere rather than physical-location claims. The public site is a concept preview, not live registration. There are no creator sales, tips, patron payouts or paid sexual services. The intended permitted dialogue boundary must be assessed truthfully rather than relabelled as generic software or human dating.
 
-Membership is £10 for one calendar month, paid upfront and explicitly purchased each month with no automatic charge or free trial. All core companion features and ordinary conversation are included with fair-use controls; there are no message packs, paid boosts or extra charges. There is no day pass. Production age assurance, moderation and retention operations remain to be implemented; no assertion of regulatory approval is made.
+Membership is £25 for one calendar month with 1,000 patron messages shared across three artificial companions, paid upfront and explicitly purchased each month with no automatic charge or free trial. There are no top-ups, paid boosts or extra charges. Failed requests and companion replies do not consume the allowance. There is no day pass. Production age assurance, moderation and retention operations remain to be implemented; no assertion of regulatory approval is made.
 
 ## IO Zoom: scope, London availability and complete pilot price
 
@@ -37,15 +37,15 @@ Please assess the project described in Common project facts. We want age assuran
 
 We have not opened a production account. Please do not treat the enquiry as an instruction to enrol anyone or retain biometric data.
 
-## CCBill: classification and complete £10 manual-month quote
+## CCBill: classification and complete £25 manual-month quote
 
-Route: sales@ccbill.com, verified at https://ccbill.com/contact. Subject: “UK adult companion pre-sales: £10 all-in monthly membership”.
+Route: sales@ccbill.com, verified at https://ccbill.com/contact. Subject: “UK adult companion pre-sales: £25 monthly membership”.
 
 Please assess the project described in Common project facts, including its sexual focus, actual non-explicit policy and report-led private review. Please confirm:
 
 1. Do you accept the full model for a UK merchant, and can it operate as a sole trader or must it be a company? Which entity would contract with us and what MCC would apply?
 2. Quote all onboarding/application, annual and card-scheme registrations for that exact UK classification. Do the published $950 Visa and $1,000 Mastercard fees apply? Is the Visa initial application fee separate, additional or part of the annual charge? Include any per-transaction VIRP assessments without double-counting.
-3. Quote GBP £10 single-month purchases with manual renewal and no recurring mandate: minimum ticket, fixed/percentage/international/FX fees, reserves/holdback, payout timing and thresholds, chargebacks and refunds. State upfront cash required and recurring minimum charges.
+3. Quote GBP £25 single-month purchases with manual renewal and no recurring mandate: minimum ticket, fixed/percentage/international/FX fees, reserves/holdback, payout timing and thresholds, chargebacks and refunds. State upfront cash required and recurring minimum charges.
 4. Can your hosted checkout collect only necessary buyer details? Specify required email/name/address fields, their purpose/retention, the statement descriptor, our access to buyer information, DPA/controller roles and UK transfer terms.
 5. What age, depicted-person consent/identity, image review, response-time and content requirements apply to **non-explicit** private patron exchanges? Is the no-routine-reading, prompt investigation/removal approach acceptable? Please distinguish card rules, your policy and legal requirements.
 6. What campaign restrictions apply to national PR and lawful tailored outreach? We are not requesting bulk email from the host and no campaign has been sent.

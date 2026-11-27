@@ -1,6 +1,6 @@
 # Foundation review — 14 October 2026
 
-> **Companion update, 27 November 2026:** [Current offer](membership-offer.md) is a flat £10 calendar month with all ordinary messages included and no extra charges. The human-dating model and earlier tiered/day-pass prices below are historical.
+> **Companion update, 27 November 2026:** [Current offer](membership-offer.md) is £25 for one calendar month with 1,000 included patron messages and no top-ups. The human-dating model and earlier prices below are historical.
 
 > **17 October 2026 review supersedes the earlier explicit-image and pricing assumptions below.** See [the current age/access assessment](age-access-assessment.md), [initial illegal-risk register](illegal-risk-register.md), [commercial-readiness decision](commercial-readiness.md) and [ready-to-submit enquiries](provider-enquiries.md). No supplier acceptance or complete quote has been obtained.
 
@@ -12,7 +12,7 @@ Preserve the existing static design. Keep production backend code portable rathe
 
 Stripe distinguishes restricted dating services from prohibited adult content/services. Online dating is a restricted category; adult live-chat features and sexually explicit content designed for sexual gratification are in prohibited categories. Given Anony-Mouses's stated sexual focus and planned DM image exchanges, treating a normal Stripe signup as automatic approval would be a mistake. Obtain an explicit classification of the complete service.
 
-CCBill explicitly advertises support for adult dating and UK payment services. It is the first candidate for a quote and business-model assessment, not an approved merchant account. Obtain onboarding fees, card-scheme fees, transaction rates, rolling reserves, payout timing, minimum charges, refund/chargeback costs and any content-verification obligations. A £10/month offer cannot be assessed using an ordinary card-processing rate alone.
+CCBill explicitly advertises support for adult dating and UK payment services. It is the first candidate for a quote and business-model assessment, not an approved merchant account. Obtain onboarding fees, card-scheme fees, transaction rates, rolling reserves, payout timing, minimum charges, refund/chargeback costs and any content-verification obligations. A £25/month offer cannot be assessed using an ordinary card-processing rate alone.
 
 Sources:
 - https://stripe.com/legal/restricted-businesses

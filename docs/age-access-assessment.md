@@ -1,6 +1,6 @@
 # Age and access assessment — 17 October 2026
 
-> **Companion update, 27 November 2026:** [Current offer](membership-offer.md) is £10 for one calendar month with all ordinary messages included and no extra charges. The human-discovery feature description below is historical; the need for effective adults-only access must be reassessed against the virtual companion's final dialogue and media boundary.
+> **Companion update, 27 November 2026:** [Current offer](membership-offer.md) is £25 for one calendar month with 1,000 included patron messages and no top-ups. The human-discovery feature description below is historical; the need for effective adults-only access must be reassessed against the virtual companion's final dialogue and media boundary.
 
 ## Decision for the proposed service
 
@@ -14,7 +14,7 @@ This is our proportionate design recommendation, not a claim that every non-expl
 
 Assessment author: project development review; operator approval and named accountable owner remain to be recorded before launch. Evidence date: 17 October 2026. Scope: UK users of the future website and Android member service, considered together. The static GitHub Pages showcase has fictional demonstrations, no user-to-user backend and no real registrations. It is not evidence that the future service excludes children.
 
-Planned features: pseudonyms, brief bios/preferences, configurable mouse-only profile portraits, outward-postcode district discovery, approximate map pins, accepted hello requests, private text and permitted non-explicit images, 14-day message expiry, 100 keepsakes, £10 manually renewed calendar months. No public activity feed, video, live streaming, monetised creator content, paid sexual services or patron-to-patron payments are planned. Discovery is filtering/sorting, not a behavioural content feed; recommender applicability must be rechecked against the eventual implementation.
+The historical plan below used human profiles and discovery. The current companion offer instead uses two private natural-language briefs, three artificial companions and a manually renewed £25 calendar month with 1,000 included patron messages. No public activity feed, video, live streaming, monetised creator content, paid sexual services or patron-to-patron payments are planned.
 
 Evidence used: repository README/product brief and current local UI/API, founder's agreed non-explicit/no-routine-reading policy, the intended national campaign including adult students, Ofcom's access guidance and dating case study, children's risk profiles and current/upcoming codes listed below. There are no live-user age statistics, supplier effectiveness tests or operational report metrics. Do not invent them.
 
@@ -23,7 +23,7 @@ Evidence used: repository README/product brief and current local UI/API, founder
 | Question | Finding for Anony-Mouses | Reason |
 | --- | --- | --- |
 | Is the planned member service in scope? | Treat as UK-linked user-to-user service. | Members create profiles and exchange content encountered by other members. |
-| Stage 1: can children normally be prevented from accessing it? | **Not demonstrated. Proceed to Stage 2.** | The local adult checkbox is fictional testing. £10 payment and an 18+ rule do not independently establish age. No effective gate exists. |
+| Stage 1: can children normally be prevented from accessing it? | **Not demonstrated. Proceed to Stage 2.** | The local adult checkbox is fictional testing. £25 payment and an 18+ rule do not independently establish age. No effective gate exists. |
 | Stage 2: are there significant actual child users? | Unknown, not zero as an inference about launch. | No real member service or representative user data. |
 | Stage 2: is it of a kind likely to attract a significant number of children? | **Yes, on the planned ungated design.** | Dating, private contact with strangers, images, playful art and broad publicity can attract older teenagers. Student outreach must be restricted to adults but does not prove exclusion of 16–17-year-olds. |
 | Overall outcome | **Likely to be accessed by children without an effective gate.** | Proceed with children's risk assessment; do not describe the service as exempt. |
@@ -74,7 +74,7 @@ The founder accepted the minimal-data over-18 gate before access to real profile
 3. Use a single-use, account-bound checking session; accept only authenticated server results. Keep result, time, method/policy version and minimal reference. Gate all API routes, including image delivery, not just the browser screen. Fail closed; handle suspected account transfer/bypass proportionately.
 4. Do not persist raw provider payloads, images, documents, full DOB, names or confidence ranges in app logs/database. Where upstream data is temporarily returned, minimise before persistence. Verify this is technically and contractually possible, including backups and debug logs.
 5. Delete upstream checking material promptly after securely recording the minimal result, subject to justified review needs. Establish a measured deadline and evidence of deletion, including retained templates, subprocessors and backups. Do not use provider defaults unquestioningly.
-6. Complete age before taking £10 payment to avoid charging someone who cannot enter. Reuse the valid account-bound adult result for manual renewals unless a justified recheck is needed. Failed checks need a fair, prompt review path without paying for membership first.
+6. Complete age before taking £25 payment to avoid charging someone who cannot enter. Reuse the valid account-bound adult result for manual renewals unless a justified recheck is needed. Failed checks need a fair, prompt review path without paying for membership first.
 
 Age-only checking is an architectural preference, not “no personal data”: a third-party selfie still involves collection on our behalf. Before use: DPIA, Article 6 basis and any Article 9 condition, provider processing roles/transfer terms, accuracy/bias/accessibility and circumvention evidence, controller contact details and production verification.
 
