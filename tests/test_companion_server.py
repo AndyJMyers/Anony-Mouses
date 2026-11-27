@@ -14,6 +14,7 @@ class CompanionServerTests(unittest.TestCase):
         status,body=call(CompanionApp())
         self.assertEqual(status,200);self.assertIn(b'Never be lonely again',body)
         self.assertEqual(call(CompanionApp(),'/companion.html')[0],200)
+        self.assertEqual(call(CompanionApp(),'/alpha-mock.js')[0],200)
         status,body=call(CompanionApp(),'/api/health')
         self.assertEqual((status,body['production_enabled']),(200,False))
 

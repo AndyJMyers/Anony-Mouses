@@ -17,6 +17,7 @@ ASSETS={
     '/companion.html':('companion.html','text/html; charset=utf-8'),
     '/companion.css':('companion.css','text/css; charset=utf-8'),
     '/companion.js':('companion.js','text/javascript; charset=utf-8'),
+    '/alpha-mock.js':('alpha-mock.js','text/javascript; charset=utf-8'),
     '/conversation-engine.js':('conversation-engine.js','text/javascript; charset=utf-8'),
     '/ai-client.js':('ai-client.js','text/javascript; charset=utf-8'),
     '/mouse-avatar.js':('mouse-avatar.js','text/javascript; charset=utf-8'),

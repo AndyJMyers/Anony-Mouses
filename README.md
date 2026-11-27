@@ -15,6 +15,7 @@ The project is in **local alpha testing**. Funded model access is an explicit al
 - Bio-cyber landing page with a generated adult synthetic-mouse art direction.
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
 - Editable fictional defaults in both creation fields for fast repeatable alpha runs.
+- Explicit local alpha-mock mode: generated test roster plus 50 lightly personalised reply beats, requiring no provider credit.
 - A generated main partner and two generated stretch possibilities with distinct names, interests, temperaments and openings.
 - Optional tone, boundaries, memory and picture controls stay behind Fine-tune and Settings.
 - Chatbot-shaped model conversation without a consumer message meter or paid turns.
@@ -35,6 +36,8 @@ Open `index.html` directly, or serve the repository root with a static HTTP serv
 For a real local model conversation, set `OPENAI_API_KEY`, run `python -m backend.companion_server`, then open `http://127.0.0.1:8080/companion.html`. The default is the more economical `gpt-6.2-sol`; override it with `ANONY_MOUSE_MODEL` and bound replies with `ANONY_MOUSE_MAX_OUTPUT_TOKENS` (64–500, default 240). This companion-only server needs no dating database or data-encryption key. Never put the provider key in HTML or client-side JavaScript.
 
 The gateway reports token usage for local evaluation. `scripts/companion_costs.py` estimates a 100-message model cost from explicit assumptions, and `scripts/run_companion_eval.py` runs the synthetic intimacy fixture in `docs/evaluation-scenarios.json` against configured alpha credentials. These are planning and evaluation tools, not billing guarantees.
+
+`companion.html` currently opts into `alpha-mock.js` with the `anony-alpha-mock` meta flag. This is deliberately labelled finite test material, not a substitute for the production model. Remove the flag only when the production billing/project is ready and the provider-backed evaluation gate has passed.
 
 ## Product compact
 

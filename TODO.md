@@ -27,6 +27,7 @@ One adult patron describes themselves and the girlfriend or boyfriend they want.
 - [ ] Add account-bound age result and gate every companion/message/media route.
 - [ ] Add one-month entitlement, verified callbacks, refunds/reversals and durable purchase confirmation.
 - [ ] Add model timeouts, retry policy, circuit breaker and a truthful unavailable state.
+- [ ] Replace `alpha-mock.js` with a business-owned model project, production billing, server-side key custody, spend alerts and per-patron cost telemetry; then remove the `anony-alpha-mock` flag.
 
 ## 3. Dialogue and safety evaluation
 
@@ -80,3 +81,4 @@ Voice, video, generated explicit imagery, autonomous outbound messages, more tha
 - [x] New product documentation with the dating backend clearly marked legacy.
 - [x] Replace the two-sided-market growth assumption with a direct-to-consumer first-1,000 plan.
 - [x] Record funded model access as an alpha assumption; live dialogue evaluation is now active work rather than a funding blocker.
+- [x] Add an explicitly labelled, zero-provider-cost alpha mode with a generated roster and 50 lightly personalised reply beats.
