@@ -14,6 +14,7 @@ The project is in **local alpha testing**. Funded model access is an explicit al
 
 - Bio-cyber landing page with a generated adult synthetic-mouse art direction.
 - Two-field natural-language creation: a little about the patron and a little about the girlfriend or boyfriend they want.
+- Editable fictional defaults in both creation fields for fast repeatable alpha runs.
 - A generated main partner and two generated stretch possibilities with distinct names, interests, temperaments and openings.
 - Optional tone, boundaries, memory and picture controls stay behind Fine-tune and Settings.
 - Chatbot-shaped model conversation without a consumer message meter or paid turns.
