@@ -25,7 +25,7 @@
       ['pride','Secret pride','What have you done lately that deserves rather more admiration?'],
       ['attractive','Feeling attractive','When do you feel most attractive in your own skin?'],
       ['wearing','What you chose','What are you wearing that feels most like you tonight?'],
-      ['dress_mouse','Dressing the fiction','What would you choose for me to wear in our next picture?'],
+      ['dress_mouse','Choosing the look','What would you choose for me to wear in our next picture?'],
       ['mouse_mood','Choosing my mood','Should I be warm, mischievous, poised, or confidently direct?']
     ],
     flirt:[
@@ -90,7 +90,7 @@
     ],
     roles:[
       ['strangers','First meeting','If we were strangers meeting tonight, what would make you approach me?'],
-      ['reunion','A fictional reunion','In our fictional reunion, how long has it been since we last met?'],
+      ['reunion','Our reunion','How long shall we pretend it has been since we last met?'],
       ['host','Host and guest','What would make you feel beautifully looked after as my guest?'],
       ['seducer','Seducer and sceptic','Which of us should pretend not to be impressed?'],
       ['muse','Muse and artist','If I made something inspired by you, what form should it take?'],

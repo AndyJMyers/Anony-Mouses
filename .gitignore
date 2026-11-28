@@ -10,3 +10,4 @@ runtime/
 *.sqlite3-*
 *.key
 .venv/
+.test-temp/

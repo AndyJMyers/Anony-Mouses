@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/anony-mouses-title.png" alt="Anony-Mouses — A little fantasy. A lot of fun." width="100%">
+</p>
+
 # Anony-Mouses
 
 **The relationship that admits it is artificial.**
@@ -71,6 +75,8 @@ The first 1,000 customers are now a direct-to-consumer launch problem, not a liq
 The launch should sell the transformation—an ordinary evening becoming personal—not generic “AI chat.” Show the two notes, the resulting companion and a small piece of distinctive conversation. Measure activation, first-night completion, voluntary repurchase and recommendation before buying scale. See [docs/go-to-market.md](docs/go-to-market.md) for the focused first-1,000 plan.
 
 The dated [£25/1,000-message unit-economics sketch](docs/unit-economics-2026-11-27.md) models the full allowance plus a working case of 1,000 subscribers exchanging 200 messages each way. It includes VAT, Sol/Astra API exposure, conservative operating placeholders, break-even and acquisition payback. It is a planning checkpoint, not a provider quote or profit forecast.
+
+The alpha can also run without an AI provider. Its first substantial authored companion is [Leslie](docs/leslie-offline-pack.md), a 250-beat offline character pack selected by conversational intent, evening phase, consent state, intimacy and an 80-beat recency window. This is candidly authored retrieval rather than model intelligence.
 
 ## Production architecture
 

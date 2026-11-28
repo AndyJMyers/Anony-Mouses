@@ -8,13 +8,13 @@
   <meta name="anony-ai-endpoint" content="">
   <meta name="anony-alpha-mock" content="true">
   <title>Anony-Mouses — companion chamber</title>
-  <link rel="stylesheet" href="style.css?v=cyber-1">
-  <link rel="stylesheet" href="companion.css?v=simple-2">
+  <link rel="stylesheet" href="style.css?v=cyber-2">
+  <link rel="stylesheet" href="companion.css?v=simple-3">
 </head>
 <body class="chamber-body">
   <header class="chamber-header">
     <a class="wordmark" href="index.html">ANONY—MOUSES <small>PRIVATE EVENING</small></a>
-    <div class="mock-badge">ALPHA MOCK · 50 REPLIES</div>
+    <div class="mock-badge">PRIVATE ALPHA · 275 MOMENTS</div>
     <div class="quota"><span id="quotaNumber">1000</span><small>MESSAGES<br>LEFT</small></div>
   </header>
 
@@ -23,26 +23,51 @@
       <div class="setup-copy">
         <p class="index">YOUR EVENING</p>
         <h1>Tell us who you’re looking for.</h1>
-        <p>Two honest notes are enough. We’ll make the main relationship and two stretch possibilities around what you tell us. This alpha uses clearly labelled local mock dialogue.</p>
+        <p>Two honest notes are enough. We’ll make the main relationship and two tempting possibilities around what you tell us.</p>
       </div>
 
       <form id="quickStartForm" class="quick-start-form">
         <label class="partner-brief"><span>A bit about you</span><textarea id="selfBrief" name="aboutYou" maxlength="600" rows="5" required autofocus>Call me Alex. I’m around M1. I like dry humour, late-night music, good red wine and conversations that wander somewhere unexpected. I’m confident once I relax, but I appreciate somebody who can draw me out without interrogating me.</textarea><small>Editable alpha default. Use a chosen name and broad postcode district—never an address, surname, workplace or contact details.</small></label>
         <label class="partner-brief"><span>Who do you want to spend time with?</span><textarea id="partnerBrief" name="aboutPartner" maxlength="600" rows="5" required>A girlfriend who is warm, witty and confidently flirtatious. She dresses beautifully, has strong opinions and a life of her own, likes music and spontaneous adventures, and knows when to tease and when to become quietly affectionate.</textarea><small>Editable alpha default. Change girlfriend to boyfriend or describe somebody entirely different.</small></label>
-        <label class="compact-consent"><input id="consentCheck" type="checkbox" required><span>I’m 18+ and understand this is fictional software, not a human or conscious being.</span></label>
+        <p class="compact-disclosure">Adults-only fantasy companion alpha.</p>
         <button class="button start-button" type="submit">Make the connection</button>
         <p class="setup-error" id="setupError" hidden></p>
       </form>
     </section>
 
+    <section class="connection-map" id="connectionMap" hidden aria-labelledby="mapTitle">
+      <div class="map-intro">
+        <p class="index">YOUR CONNECTIONS / AFTER DARK</p>
+        <h1 id="mapTitle">Three possibilities.<br><em>One main connection.</em></h1>
+        <p>Select a portrait and let the evening begin.</p>
+      </div>
+      <div class="connection-map-grid">
+        <div class="district-map" aria-label="Map of three companion districts">
+          <span class="district-road district-road-a" aria-hidden="true"></span><span class="district-road district-road-b" aria-hidden="true"></span><span class="district-road district-road-c" aria-hidden="true"></span>
+          <button class="companion-pin pin-main" type="button" data-map-index="0" aria-pressed="true"><span class="pin-portrait" id="mapPortrait0"></span><b id="mapName0">MAIN</b><small id="mapDistrict0"></small></button>
+          <button class="companion-pin pin-stretch-one" type="button" data-map-index="1" aria-pressed="false"><span class="pin-portrait" id="mapPortrait1"></span><b id="mapName1">STRETCH</b><small id="mapDistrict1"></small></button>
+          <button class="companion-pin pin-stretch-two" type="button" data-map-index="2" aria-pressed="false"><span class="pin-portrait" id="mapPortrait2"></span><b id="mapName2">STRETCH</b><small id="mapDistrict2"></small></button>
+          <span class="map-disclosure">PRIVATE CONNECTIONS · YOUR EVENING</span>
+        </div>
+        <article class="map-profile" aria-live="polite">
+          <div class="map-profile-portrait" id="mapProfilePortrait"></div>
+          <p class="index" id="mapProfileRole">MAIN CONNECTION</p>
+          <h2 id="mapProfileName">Leslie</h2>
+          <p class="map-profile-district" id="mapProfileDistrict">GU2 · AFTER DARK</p>
+          <p id="mapProfileBio"></p>
+          <p class="map-profile-interests" id="mapProfileInterests"></p>
+          <button class="button" id="openSelectedChannel" type="button">Open Leslie’s channel</button>
+        </article>
+      </div>
+    </section>
+
     <section class="chat-panel" id="chatPanel" hidden>
-      <aside class="companion-rail"><div class="live-portrait" id="livePortrait"></div><div class="identity"><p id="liveRole">GIRLFRIEND / MAIN</p><h2 id="liveName">Velvet</h2><small id="liveTraits">Style · stockings · high heels</small></div></aside>
+      <aside class="companion-rail"><div class="live-portrait" id="livePortrait"></div><div class="identity"><p id="liveRole">GIRLFRIEND / MAIN</p><h2 id="liveName">Velvet</h2><small id="liveTraits">Style · stockings · high heels</small><button class="map-return" id="openConnectionMap" type="button">Connections map</button></div></aside>
       <div class="conversation">
         <div class="conversation-top"><div><p class="index">JUST THE TWO OF YOU</p><h1 id="conversationTitle">Velvet</h1></div><button class="more-button" id="openSettings" type="button" aria-label="Conversation controls">•••</button></div>
         <div class="messages" id="messages" role="log" aria-live="polite"></div>
-        <div class="memory-proposal" id="memoryProposal" hidden><p><span>REMEMBER THIS?</span> <b id="memoryText"></b></p><button type="button" id="acceptMemory">Yes</button><button type="button" id="rejectMemory">No</button></div>
         <form class="composer" id="composer"><label class="sr-only" for="messageInput">Message your companion</label><textarea id="messageInput" maxlength="500" rows="2" placeholder="Say what’s on your mind…" required></textarea><button class="send-button" type="submit">Send</button></form>
-        <p class="prototype-note">Fictional software · only memories you approve persist on this device · erase them at any time</p>
+        <p class="prototype-note">Useful details are remembered on this device · review or erase them at any time</p>
       </div>
     </section>
   </main>
@@ -51,7 +76,7 @@
     <button class="dialog-close" data-close="settingsDialog" type="button" aria-label="Close settings">×</button><p class="index">EVENING SETTINGS</p><h2>Keep it yours.</h2>
     <label>Conversation style<select id="settingsTone"><option value="warm">Warm and attentive</option><option value="playful">Playful and teasing</option><option value="direct">Direct and confident</option><option value="strange">Strange and poetic</option></select></label>
     <label>Never introduce<textarea id="settingsLimits" maxlength="180" placeholder="Topics or dynamics that are off limits"></textarea></label>
-    <label class="toggle-line"><input id="settingsMemory" type="checkbox"> Offer visible memories saved on this device</label><label class="toggle-line"><input id="settingsPictures" type="checkbox"> Let pictures appear naturally</label>
+    <label class="toggle-line"><input id="settingsMemory" type="checkbox"> Remember useful details on this device</label><label class="toggle-line"><input id="settingsPictures" type="checkbox"> Let pictures appear naturally</label>
     <div class="stretch-panel"><p class="index">YOUR THREE CONNECTIONS</p><div id="stretchList"></div></div>
     <button class="ghost-button memory-review" id="openMemory" type="button">Review remembered details <span id="memoryCount">0</span></button>
     <button class="button dialog-save" id="saveSettings" type="button">Save settings</button>
@@ -62,8 +87,9 @@
 
   <script src="mouse-avatar.js?v=cyber-1"></script>
   <script src="conversation-engine.js?v=history-1"></script>
-  <script src="alpha-mock.js?v=alpha-1"></script>
+  <script src="leslie-pack.js?v=banter-4"></script>
+  <script src="alpha-mock.js?v=alpha-3"></script>
   <script src="ai-client.js?v=gateway-1"></script>
-  <script src="companion.js?v=intimate-2"></script>
+  <script src="companion.js?v=intimate-11"></script>
 </body>
 </html>

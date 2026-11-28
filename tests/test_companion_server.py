@@ -15,8 +15,34 @@ class CompanionServerTests(unittest.TestCase):
         self.assertEqual(status,200);self.assertIn(b'Never be lonely again',body)
         self.assertEqual(call(CompanionApp(),'/companion.html')[0],200)
         self.assertEqual(call(CompanionApp(),'/alpha-mock.js')[0],200)
+        self.assertEqual(call(CompanionApp(),'/leslie-pack.js')[0],200)
+        self.assertEqual(call(CompanionApp(),'/assets/leslie-profile.png')[0],200)
+        self.assertEqual(call(CompanionApp(),'/assets/leslie-profile.webp')[0],200)
+        self.assertEqual(call(CompanionApp(),'/assets/leslie-portrait.webp')[0],200)
+        self.assertEqual(call(CompanionApp(),'/assets/leslie-live-20261128.webp')[0],200)
         status,body=call(CompanionApp(),'/api/health')
         self.assertEqual((status,body['production_enabled']),(200,False))
+
+    def test_memory_is_natural_and_has_no_per_message_prompt(self):
+        _,markup=call(CompanionApp(),'/companion.html')
+        _,script=call(CompanionApp(),'/companion.js')
+        self.assertNotIn(b'id="memoryProposal"',markup)
+        self.assertNotIn(b'id="acceptMemory"',markup)
+        self.assertNotIn(b'id="rejectMemory"',markup)
+        self.assertIn(b'rememberNaturally(text)',script)
+        self.assertIn(b'review or erase them at any time',markup)
+
+    def test_connection_flow_contains_map_and_real_leslie_portrait(self):
+        _,markup=call(CompanionApp(),'/companion.html')
+        _,script=call(CompanionApp(),'/companion.js')
+        self.assertIn(b'id="connectionMap"',markup)
+        self.assertIn(b'data-map-index="0"',markup)
+        self.assertIn(b'renderConnectionMap()',script)
+        self.assertIn(b"image.src='assets/leslie-live-20261128.webp'",script)
+        self.assertIn(b"$('connectionMap').hidden=true",script)
+        self.assertIn(b'id="openConnectionMap"',markup)
+        self.assertIn(b"$('openConnectionMap').addEventListener",script)
+        self.assertNotIn(b'id="consentCheck"',markup)
 
     def test_same_origin_json_reaches_responder(self):
         seen=[];app=CompanionApp(responder=lambda data:seen.append(data) or {'text':'hello'})

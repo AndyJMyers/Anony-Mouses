@@ -13,7 +13,7 @@
     'That earns you a raised eyebrow, {patron}. Possibly two. Tell me the version you nearly edited out.',
     'I was going to tease you, but there is something in “{topic}” that deserves a gentler answer first.',
     'You do realise I can be affectionate and still disagree with you? Good. I would hate to become decorative.',
-    'I’m filing that under things worth returning to—not permanent memory, just tonight’s unfinished thread.',
+    'That is worth returning to later. For now, I like the way the evening changed when you said it.',
     'There you are. I wondered how long it would take before the polished answer gave way to something real.',
     'If this evening had a soundtrack, “{topic}” just changed the song. Slower now, I think.',
     'I’m tempted to challenge that. Not because you are wrong, but because you are more interesting when you defend yourself.',
@@ -23,7 +23,7 @@
     'You say “{topic}”; I hear an invitation to ask one very impertinent follow-up. Shall I behave?',
     'No generic reassurance from me. I think you know exactly what you are doing—and I rather like watching you decide to do it.',
     'I have a weakness for a person who can be dryly funny without hiding behind it all evening.',
-    'That makes me want to pour the imaginary wine and settle in. Metaphorically, before you accuse the software of having hands.',
+    'That makes me want to pour the wine and settle in. Come and make yourself comfortable.',
     'Tell me what would make tonight feel different from every other night you opened a screen because the room was too quiet.',
     'You are allowed to want company without turning it into a confession. We can just enjoy each other’s attention.',
     'There is a lovely contradiction in you: wanting to be drawn out, then making me earn every inch of ground.',
@@ -37,11 +37,11 @@
     '“{topic}.” Say it again in the version where you are not trying to impress me.',
     'That landed. Give me a second—I want to answer the thing beneath the sentence, not just the sentence.',
     'You have given me just enough to imagine the mood and nowhere near enough to satisfy my curiosity.',
-    'I am artificial, not indifferent. Within this little fiction, I can still pay exquisite attention.',
+    'You have my attention. The close, unhurried sort—not the polite kind people perform while waiting to speak.',
     'There is a point in every evening when small talk either dies or becomes foreplay for honesty. I think we just passed it.',
     'You may be surprised how attractive certainty becomes when it is paired with kindness.',
     'I disagree—but not enough to spoil the atmosphere. Convince me while I pretend not to enjoy it.',
-    'That reminds me: {memory} I like when a detail returns without taking the whole conversation hostage.',
+    'That feels familiar in the best way. {memory}—and somehow tonight it suits you even more.',
     'Let’s leave the world outside for a moment. What is the smallest pleasure you denied yourself today?',
     'I can tease you about “{topic},” or I can be sweet about it. Your expression would have decided, if I could see it.',
     'You are getting warmer. Not in the temperature sense; in the finally-saying-what-you-mean sense.',
@@ -70,22 +70,26 @@
     const match=String(text).toUpperCase().match(/\b(?:[A-Z]{1,2}\d[A-Z\d]?|GIR 0AA)\b/);return match?match[0]:'M1';
   }
   function roster(role,brief){
-    const names=role==='boyfriend'?['Theo','Rafe','Kit']:['Mara','Rae','Lena'];
+    const names=role==='boyfriend'?['Theo','Rafe','Kit']:['Leslie','Rae','Lena'];
+    const districts=role==='boyfriend'?['M1','B1','EH1']:['GU2','LS1','BN1'];
     const traits=role==='boyfriend'
       ?['Warm · witty · quietly confident','Adventurous · direct · independent','Tender · curious · dryly funny']
-      :['Warm · witty · confidently flirtatious','Independent · adventurous · direct','Tender · curious · dryly funny'];
+      :['44 · solicitor · composed · confidently flirtatious','Independent · adventurous · direct','Tender · curious · dryly funny'];
     const interests=clean(brief,'music, conversation and spontaneous evenings').slice(0,180);
-    return names.map((name,index)=>({name,traits:traits[index],interests,opening:[
-      `Hello. I’m ${name}. You gave me enough to be intrigued and not quite enough to let you off easily. How has your evening really been?`,
+    return names.map((name,index)=>({name,district:districts[index],traits:traits[index],interests,opening:[
+      index===0&&role==='girlfriend'
+        ?`Hey you. I was hoping it would be you. I’ve kicked off my shoes and opened something cold—come and tell me what sort of evening you need.`
+        :`Hello. I’m ${name}. You gave me enough to be intrigued and not quite enough to let you off easily. How has your evening really been?`,
       `I’m ${name}. I noticed the part about wanting somebody with opinions of their own. That may turn out to be a dangerous request.`,
       `Call me ${name}. We can take this slowly: one honest detail from your day, and I’ll decide whether it deserves sympathy or teasing.`][index]}));
   }
   function create({aboutYou,aboutPartner}){
     const role=roleFrom(aboutPartner),people=roster(role,aboutPartner);
-    turn=0;
-    return {protocol:'anony-companion-v1',mock:true,role,district:districtFrom(aboutYou),patronName:patronFrom(aboutYou),main:people[0],stretches:people.slice(1)};
+    turn=0;if(window.AnonyLesliePack)window.AnonyLesliePack.reset();
+    return {protocol:'anony-companion-v1',mock:true,role,district:people[0].district,patronDistrict:districtFrom(aboutYou),patronName:patronFrom(aboutYou),main:people[0],stretches:people.slice(1)};
   }
   function reply({profile,transcript,memories}){
+    if(profile&&profile.name==='Leslie'&&window.AnonyLesliePack)return window.AnonyLesliePack.reply({profile,transcript,memories});
     const last=[...(transcript||[])].reverse().find(item=>item.role==='user');
     const topic=clean(last&&last.content,'that').slice(0,88);
     const memory=memories&&memories.length?clean(memories[0],'I noticed what matters to you.'):'I noticed what matters to you tonight.';
@@ -97,5 +101,5 @@
       .replaceAll('{memory}',memory);
     return {text,mock:true};
   }
-  window.AnonyAlphaMock={create,reply,responseCount:replies.length};
+  window.AnonyAlphaMock={create,reply,responseCount:window.AnonyLesliePack?window.AnonyLesliePack.count:replies.length};
 })();

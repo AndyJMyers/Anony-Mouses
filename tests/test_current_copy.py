@@ -35,6 +35,15 @@ class CurrentCopyTests(unittest.TestCase):
                 self.assertIn("£25", copy)
                 self.assertIn("1,000", copy)
 
+    def test_leslie_atlas_keeps_disclosure_at_the_doorway(self):
+        copy = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="leslieProfile"', copy)
+        self.assertIn('href="#leslieProfile"', copy)
+        self.assertIn('assets/leslie-live-20261128.webp', copy)
+        self.assertIn('GU2 · AFTER DARK', copy)
+        self.assertIn('Adults-only fantasy companion', copy)
+        self.assertNotIn('FICTIONAL COMPANION', copy)
+
 
 if __name__ == "__main__":
     unittest.main()
